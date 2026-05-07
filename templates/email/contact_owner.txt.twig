@@ -1,15 +1,26 @@
-Hallo!
-Das Kontakt-Formular auf ft-welt.de
+{% block subject %}
+Anfrage via ft-welt.de von {{ contact.name }}
+{% endblock %}
 
-Beste Grüße
+{% block body %}
+Guten Tag,
 
-Bitte setzen Sie sich mit dem Absender in Verbindung.
+es ist eine neue Kontaktanfrage über die Webseite eingegangen.
 
-{{ data.message }}
+Absender:
+
+Name: {{ contact.name }}
+E-Mail: {{ contact.emailAddress }}
+{% if contact.phone %}Telefon: {{ contact.phone }}{% endif %}
 
 Nachricht:
 
-E-Mail-Adresse: {{ data.email }}
-Name: {{ data.name }}
+--------------------------------------------------
+{{ contact.message }}
+--------------------------------------------------
 
-Das Kontaktformular wurde ausgefüllt und dabei wurden folgende Daten eingegeben:
+Bitte zeitnah bearbeiten.
+
+Beste Grüße,
+Ihr FT-Welt System
+{% endblock %}

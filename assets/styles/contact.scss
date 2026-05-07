@@ -1,0 +1,27 @@
+@import 'variables';
+
+// ============================================================================
+// CONTACT PAGE — INTRO BLOCK
+// One quiet, friendly intro at the top of the contact page. Replaces the
+// previous unstyled `.masthead` markup and the redundant second heading.
+// ============================================================================
+
+.contact-intro {
+  background-color: $color-gray-bg;
+  border-bottom: 1px solid $color-gray-lightest;
+}
+
+.contact-intro__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: $heading-color;
+}
+
+.contact-intro__lead {
+  max-width: 640px;
+  font-size: $lead-font-size;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $text-color;
+}

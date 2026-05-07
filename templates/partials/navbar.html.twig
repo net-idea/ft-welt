@@ -1,5 +1,5 @@
-{% set currentRoute = app.request.get('_route') %}
-{% set currentSlug = app.request.get('slug') %}
+{% set currentRoute = app.current_route %}
+{% set currentSlug = app.request.attributes.get('slug') %}
 
 {# Separate dropdown items (where dropdown=true) into a single 'mehr' group #}
 {% set navItemsMain = navItems|filter(i => not (i.dropdown is defined and i.dropdown)) %}

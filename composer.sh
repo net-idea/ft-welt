@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# include bash base
-. _base.sh
+# include bash base (color helpers)
+# shellcheck source=_base.sh
+. "$(dirname "$0")/_base.sh"
 
 # get action
 action="$1"
@@ -17,23 +18,23 @@ fi
 if [ ! -f composer.phar ]
 then
     curl -s https://getcomposer.org/installer | php
-    echo "${underline}${green}Composer installed${reset}"
+    echo "${GREEN}Composer installed${NC}"
 else
     if [ "$action" != "i" ] && [ "$action" != "u" ] && [ "$action" != "r" ]
     then
-        read -p "${orange}Self update composer (y/n)? ${reset}"
+        read -p "${YELLOW}Self update composer (y/n)? ${NC}"
     fi
 
     if [ "$REPLY" == "y" ] || [ "$action" == "i" ] || [ "$action" == "u" ] || [ "$action" == "r" ]
     then
         php composer.phar self-update
-        echo "${underline}${green}Composer updated${reset}"
+        echo "${GREEN}Composer updated${NC}"
     fi
 fi
 
 if [ "$action" != "i" ] && [ "$action" != "u" ] && [ "$action" != "r" ]
 then
-    read -p "${orange}(i) Install or (u) update or (r) reinstall composer packages (i/u/r/n)? ${reset}"
+    read -p "${YELLOW}(i) Install or (u) update or (r) reinstall composer packages (i/u/r/n)? ${NC}"
 fi
 
 if [ "$env" == "prod" ]
@@ -47,14 +48,14 @@ fi
 if [ "$REPLY" == "i" ] || [ "$action" == "i" ]
 then
     php composer.phar install $param
-    echo "${underline}${green}Composer packages installed${reset}"
+    echo "${GREEN}Composer packages installed${NC}"
 elif [ "$REPLY" == "u" ] || [ "$action" == "u" ]
 then
     php composer.phar update $param
-    echo "${underline}${green}Composer packages updated${reset}"
+    echo "${GREEN}Composer packages updated${NC}"
 elif [ "$REPLY" == "r" ] || [ "$action" == "r" ]
 then
     rm vendor/* -rf
     php composer.phar install $param
-    echo "${underline}${green}Composer packages installed${reset}"
+    echo "${GREEN}Composer packages installed${NC}"
 fi

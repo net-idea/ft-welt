@@ -8,6 +8,10 @@
 ## Environment
 .env
 
+# Cache and log files
+*.cache
+*.log
+
 ## Composer
 composer.phar
 

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Service;
@@ -15,7 +16,7 @@ readonly class NavigationService
     }
 
     /**
-     * @return array<int, array{slug:string,label:string,url:string,order:int,dropdown:bool}>
+     * @return array<int, array{slug:string,label:string,url:string,order:int}>
      */
     public function getItems(): array
     {
@@ -23,6 +24,7 @@ readonly class NavigationService
         $pagesFile = $projectDir . '/content/_pages.php';
 
         $items = [];
+
         if (is_file($pagesFile)) {
             /** @var array<string, array<string, mixed>> $pages */
             $pages = require $pagesFile;
@@ -34,17 +36,14 @@ readonly class NavigationService
                     continue;
                 }
 
-                $label = (string) ($meta['nav_label'] ?? $meta['title'] ?? $slug);
+                $label = (string) ($meta['nav_label'] ?? ($meta['title'] ?? $slug));
                 $order = (int) ($meta['nav_order'] ?? 0);
                 $url = '/' . ('start' === $slug ? '' : $slug);
-                $dropdown = (bool) ($meta['dropdown'] ?? false);
-
                 $items[] = [
-                    'slug'  => (string) $slug,
+                    'slug'  => $slug,
                     'label' => $label,
                     'url'   => $url,
                     'order' => $order,
-                    'dropdown' => $dropdown,
                 ];
             }
         }

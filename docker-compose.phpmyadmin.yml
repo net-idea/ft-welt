@@ -8,8 +8,6 @@ services:
     environment:
       PMA_HOST: database
       MYSQL_ROOT_PASSWORD: '${DB_ROOT_PASSWORD:-nopassword}'
-    depends_on:
-      - database
     ports:
       - '${PHPMYADMIN_PORT:-8092}:80'
     networks:

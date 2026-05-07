@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="supported-color-schemes" content="dark light" />
+    <title>
+      {% block title %}
+        FT-Welt
+      {% endblock %}
+    </title>
+    <style>
+      {% if theme is defined and theme == 'dark' %}
+        {% include 'email/_partials/dark.css' %}
+      {% else %}
+        {% include 'email/_partials/light.css' %}
+      {% endif %}
+    </style>
+  </head>
+  <body style="background: {% if theme is defined and theme == 'dark' %}#0a0a0a{% else %}#f8f9fa{% endif %}; color: {% if theme is defined and theme == 'dark' %}#e9ecef{% else %}#212529{% endif %}">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="container">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="card">
+            <tr>
+              <td class="header">
+                <h1>
+                  {% block header_title %}
+                    FT-Welt
+                  {% endblock %}
+                </h1>
+              </td>
+            </tr>
+            <tr>
+              <td class="content">
+                {% block body %}
+                  Hallo und willkommen bei FT-Welt!
+                {% endblock %}
+              </td>
+            </tr>
+            <tr>
+              <td class="footer">
+                {% block footer %}
+                  <strong>FT-Welt — Fenster &amp; Türen Welt</strong><br />
+                  <a href="https://ft-welt.de">ft-welt.de</a>
+                {% endblock %}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

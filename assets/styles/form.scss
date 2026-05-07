@@ -162,6 +162,57 @@ label.checkbox {
 }
 
 // ============================================================================
+// VALIDATION STATES
+// Make Bootstrap's `.is-invalid` / `.invalid-feedback` clearly visible.
+// Required because our custom `.form-control` rule above sets `border` (a
+// shorthand) and would otherwise reset Bootstrap's red invalid border.
+// ============================================================================
+
+// Only `.is-invalid` — never the bare `:invalid` pseudo, which would mark
+// every empty required field as broken on initial render before the user
+// has interacted with the form.
+.form-control.is-invalid,
+textarea.is-invalid,
+input.is-invalid {
+  border-color: $color-error-text;
+  background-color: $color-error-bg;
+
+  &:focus {
+    border-color: $color-error-text;
+
+    @include box-shadow(0 0 0 4px rgb(185 74 72 / 15%));
+  }
+}
+
+.form-check-input.is-invalid {
+  border-color: $color-error-text;
+
+  & ~ .form-check-label {
+    color: $color-error-text;
+  }
+}
+
+// Make field-level error messages stand out clearly as errors, not as
+// muted helper text.
+.invalid-feedback {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 10px;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: $color-error-text;
+  background-color: $color-error-bg;
+  border-left: 3px solid $color-error-text;
+  border-radius: $base-border-nested;
+
+  &::before {
+    content: '⚠';
+    margin-right: 6px;
+    font-weight: 700;
+  }
+}
+
+// ============================================================================
 // CONTACT FORM SPECIFIC
 // ============================================================================
 

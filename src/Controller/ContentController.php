@@ -6,7 +6,7 @@ namespace App\Controller;
 use App\Service\NavigationService;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class ContentController extends AbstractBaseController
 {
@@ -33,7 +33,8 @@ class ContentController extends AbstractBaseController
     )]
     public function page(string $slug = 'index'): Response
     {
-        $projectDir = (string)$this->getParameter('kernel.project_dir');
+        /** @var string $projectDir */
+        $projectDir = $this->getParameter('kernel.project_dir');
 
         // 1) if a Twig page template exists (templates/pages/{slug}.html.twig), render it
 

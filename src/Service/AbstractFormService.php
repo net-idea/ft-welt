@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Service;
@@ -13,22 +14,16 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 abstract class AbstractFormService
 {
     // 1 hour sliding window
-    protected const RATE_WINDOW_SECONDS = 3600;
+    protected const int RATE_WINDOW_SECONDS = 3600;
     // at most 1 submission every 30 seconds
-    protected const RATE_MIN_INTERVAL_SECONDS = 30;
+    protected const int RATE_MIN_INTERVAL_SECONDS = 30;
     // max 10 submissions per window
-    protected const RATE_MAX_PER_WINDOW = 10;
+    protected const int RATE_MAX_PER_WINDOW = 10;
 
     /**
      * Child services must provide a form instance.
      */
     abstract public function getForm(): FormInterface;
-
-    /**
-     * Persist a sanitized snapshot of the current form data for redirect restoration.
-     * Implement this in each concrete service.
-     */
-    abstract protected function storeFormDataForRedirect(mixed $data): void;
 
     /**
      * Ensure the Symfony session is started; attempt to start it and throw if it remains inactive.
@@ -51,17 +46,27 @@ abstract class AbstractFormService
      *
      * @return array{0: Request, 1: FormInterface, 2: SessionInterface}|null
      */
-    protected function bootstrapFormHandling(RequestStack $requests): ?array
+    protected function handleFormRequest(RequestStack $requests): ?array
     {
         $request = $requests->getCurrentRequest();
 
-        if (!$request) {
+        if (null === $request) {
             return null;
         }
 
         $form = $this->getForm();
-        $form->handleRequest($request);
 
+        if ($this->isJsonRequest($request)) {
+            $payload = $this->extractJsonFormPayload($request, $form->getName());
+
+            if (null !== $payload) {
+                $form->submit($payload);
+            }
+        } else {
+            $form->handleRequest($request);
+        }
+
+        // Check if form is submitted
         if (!$form->isSubmitted()) {
             return null;
         }
@@ -73,26 +78,53 @@ abstract class AbstractFormService
         return [$request, $form, $session];
     }
 
-    /**
-     * Create a RedirectResponse to a route with optional hash suffix.
-     *
-     * @param array<string, mixed> $params
-     */
-    protected function makeRedirect(UrlGeneratorInterface $urls, string $route, array $params = [], string $hash = ''): RedirectResponse
+    protected function isJsonRequest(Request $request): bool
     {
-        return new RedirectResponse($urls->generate($route, $params) . $hash);
+        $contentType = strtolower($request->headers->get('Content-Type', ''));
+
+        return str_contains($contentType, 'json') || 'json' === $request->getContentTypeFormat();
     }
 
     /**
-     * Convenience helper: store current form data, then create a redirect.
-     *
-     * @param array<string, mixed> $params
+     * @return array<string, mixed>|null
      */
-    protected function makeErrorRedirectWithFormData(UrlGeneratorInterface $urls, FormInterface $form, string $route, array $params = [], string $hash = ''): RedirectResponse
+    protected function extractJsonFormPayload(Request $request, string $formName): ?array
     {
-        $this->storeFormDataForRedirect($form->getData());
+        $content = trim($request->getContent());
 
-        return $this->makeRedirect($urls, $route, $params, $hash);
+        if ('' === $content) {
+            return null;
+        }
+
+        try {
+            $payload = json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $exception) {
+            throw new \InvalidArgumentException('Invalid JSON payload.', previous: $exception);
+        }
+
+        if (!is_array($payload)) {
+            throw new \InvalidArgumentException('Invalid JSON payload.');
+        }
+
+        $formPayload = $payload[$formName] ?? $payload;
+
+        if (!is_array($formPayload)) {
+            throw new \InvalidArgumentException('Invalid JSON payload.');
+        }
+
+        return $formPayload;
+    }
+
+    /**
+     * Create a RedirectResponse to a route with optional hash suffix.
+     */
+    protected function makeRedirect(
+        UrlGeneratorInterface $urls,
+        string $route,
+        array $params = [],
+        string $hash = '',
+    ): RedirectResponse {
+        return new RedirectResponse($urls->generate($route, $params) . $hash);
     }
 
     /**
@@ -117,14 +149,15 @@ abstract class AbstractFormService
         string $key,
         int $minIntervalSeconds,
         int $maxPerWindow,
-        int $windowSeconds = 3600
+        int $windowSeconds = 3600,
     ): array {
         $now = time();
         $stored = (array) $session->get($key, []);
-        $times = array_values(array_filter($stored, static fn ($t) => ($now - (int) $t) < $windowSeconds));
+        $times = array_values(array_filter($stored, static fn ($t) => $now - (int) $t < $windowSeconds));
 
-        $lastTs = !empty($times) ? (int) end($times) : null;
-        $blocked = (null !== $lastTs && ($now - $lastTs) < $minIntervalSeconds) || count($times) >= $maxPerWindow;
+        $lastTs = [] !== $times ? (int) end($times) : null;
+        $blocked =
+          (null !== $lastTs && $now - $lastTs < $minIntervalSeconds) || count($times) >= $maxPerWindow;
 
         return [
             'blocked' => $blocked,
@@ -137,11 +170,15 @@ abstract class AbstractFormService
      * Append the current timestamp to the rate-limit list and persist it back to the session.
      * Returns the new list of timestamps.
      *
-     * @param  array<int,int> $times
+     * @param array<int,int> $times
      * @return array<int,int>
      */
-    protected function rateLimitTick(SessionInterface $session, string $key, array $times, int $now): array
-    {
+    protected function rateLimitTick(
+        SessionInterface $session,
+        string $key,
+        array $times,
+        int $now,
+    ): array {
         $times[] = $now;
         $session->set($key, $times);
 
@@ -149,35 +186,15 @@ abstract class AbstractFormService
     }
 
     /**
-     * Centralized rate-limit check. If blocked, stores form data and returns a RedirectResponse to the given route with error=rate.
-     * On success, returns null and the caller may proceed.
-     */
-    protected function enforceRateLimitOrRedirect(
-        SessionInterface $session,
-        string $rateKey,
-        int $minIntervalSeconds,
-        int $maxPerWindow,
-        int $windowSeconds,
-        FormInterface $form,
-        UrlGeneratorInterface $urls,
-        string $route,
-        string $hash
-    ): ?RedirectResponse {
-        $rl = $this->rateLimitCheck($session, $rateKey, $minIntervalSeconds, $maxPerWindow, $windowSeconds);
-        if ($rl['blocked']) {
-            return $this->makeErrorRedirectWithFormData($urls, $form, $route, ['error' => 'rate'], $hash);
-        }
-
-        return null;
-    }
-
-    /**
      * Centralized rate-limit tick using current time.
      *
      * @param string $rateKey The session key to store rate-limit timestamps under (must be provided by child service).
      */
-    protected function rateLimitTickNow(SessionInterface $session, string $rateKey, int $windowSeconds = self::RATE_WINDOW_SECONDS): void
-    {
+    protected function rateLimitTickNow(
+        SessionInterface $session,
+        string $rateKey,
+        int $windowSeconds = self::RATE_WINDOW_SECONDS,
+    ): void {
         $rl = $this->rateLimitCheck($session, $rateKey, 0, PHP_INT_MAX, $windowSeconds);
         $this->rateLimitTick($session, $rateKey, $rl['times'], time());
     }

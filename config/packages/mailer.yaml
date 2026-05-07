@@ -1,3 +1,10 @@
 framework:
   mailer:
     dsn: '%env(MAILER_DSN)%'
+
+when@test:
+  framework:
+    mailer:
+      # Discard outgoing mail in tests so the contact-form flow doesn't try
+      # to reach a real SMTP server.
+      dsn: 'null://null'

@@ -285,7 +285,13 @@ header form {
   text-shadow: 0 1px 0 rgb(255 255 255 / 50%);
   transform: rotate(45deg);
   background-color: #7fcb2a;
-  background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #7fcb2a), color-stop(100% #588c1d));
+  background-image: -webkit-gradient(
+    linear,
+    left top,
+    left bottom,
+    color-stop(0%, #7fcb2a),
+    color-stop(100% #588c1d)
+  );
   background-image: linear-gradient(to bottom, #7fcb2a 0%, #588c1d 100%);
   box-shadow: 0 0 3px rgb(0 0 0 / 30%);
 }

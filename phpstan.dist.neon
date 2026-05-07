@@ -8,7 +8,6 @@ includes:
     - vendor/phpstan/phpstan-symfony/rules.neon
     - vendor/phpstan/phpstan-deprecation-rules/rules.neon
     - vendor/phpstan/phpstan-strict-rules/rules.neon
-    - phpstan-baseline.neon
 
 parameters:
     phpVersion: 80400 # or 80300

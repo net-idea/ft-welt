@@ -76,9 +76,14 @@ Encore
   .enableSassLoader((options) => {
     // Use Dart Sass implementation explicitly
     options.implementation = require('sass');
-    // quietDeps silences deprecation warnings from third-party packages (e.g. Bootstrap)
     if (!options.sassOptions) options.sassOptions = {};
+    // quietDeps silences deprecation warnings from third-party packages (e.g. Bootstrap)
     options.sassOptions.quietDeps = true;
+    // Silence the `@import` deprecation. Bootstrap 5 still ships its own SCSS using
+    // @import, and our entry file follows the documented Bootstrap pattern, so we
+    // cannot migrate to @use/@forward until Bootstrap 6. Without this, the dev-server
+    // overlay floods the browser with deprecation warnings on every change.
+    options.sassOptions.silenceDeprecations = ['import'];
   })
 
   // enable TypeScript support
@@ -108,6 +113,10 @@ Encore
     // Bind to localhost for Symfony dev-server auto-detection
     options.host = 'localhost';
     options.port = 8080;
+    // Accept any Host header in development. Without this, webpack-dev-server v5
+    // returns 403 Forbidden for requests whose Host header isn't the bound host
+    // (e.g. accessing via a /etc/hosts alias, custom domain, or reverse proxy).
+    options.allowedHosts = 'all';
     options.headers = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET,HEAD,PUT,PATCH,POST,DELETE',

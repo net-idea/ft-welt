@@ -1,17 +1,22 @@
-Hallo {{ data.name }}!
+{% block subject %}
+Ihre Anfrage bei FT-Welt
+{% endblock %}
 
-Sie haben das Kontaktformular auf ft-welt.de ausgefüllt.
+{% block body %}
+Guten Tag {{ contact.name }},
 
-Wir haben dabei folgende Daten von Ihnen erhalten:
+vielen Dank für Ihre Nachricht an FT-Welt.
 
-Name: {{ data.name }}
-E-Mail-Adresse: {{ data.email }}
+Wir haben Ihre Anfrage erhalten und werden sie so schnell wie möglich bearbeiten. Einer unserer Mitarbeiter wird sich persönlich bei Ihnen melden.
 
-Nachricht:
+Hier ist eine Kopie Ihrer Nachricht:
 
-{{ data.message }}
+--------------------------------------------------
+{{ contact.message }}
+--------------------------------------------------
 
+Beste Grüße,
 
-Mit aller besten Grüßen
-
-Ihr ft-welt.de Team
+Ihr FT-Welt Team
+Web: https://ft-welt.de
+{% endblock %}

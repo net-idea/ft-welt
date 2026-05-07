@@ -6,27 +6,37 @@ namespace App\Entity;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Mime\Address;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: 'App\\Repository\\FormContactRepository')]
 #[ORM\Table(name: 'form_contact')]
 class FormContactEntity
 {
-    #[ORM\Column(type: 'string', length: 160)]
+    #[ORM\Column(type: 'string', length: 120)]
+    #[Assert\NotBlank(message: 'Bitte geben Sie Ihren Namen an.')]
+    #[Assert\Length(min: 2, max: 120, minMessage: 'Der Name muss mindestens 2 Zeichen lang sein.', maxMessage: 'Der Name darf höchstens 120 Zeichen lang sein.')]
     protected string $name = '';
 
     #[ORM\Column(type: 'string', length: 200)]
+    #[Assert\NotBlank(message: 'Bitte geben Sie Ihre E‑Mail-Adresse an.')]
+    #[Assert\Email(message: 'Bitte geben Sie eine gültige E‑Mail-Adresse an.')]
+    #[Assert\Length(max: 200)]
     protected string $emailAddress = '';
 
     // Not persisted; convenience for emails
     protected ?Address $email = null;
 
-    #[ORM\Column(type: 'string', length: 40, nullable: true)]
+    #[ORM\Column(type: 'string', length: 40)]
+    #[Assert\Length(max: 40, maxMessage: 'Die Telefonnummer darf höchstens 40 Zeichen lang sein.')]
     protected string $phone = '';
 
     #[ORM\Column(type: 'boolean')]
+    #[Assert\IsTrue(message: 'Bitte stimmen Sie der Datenverarbeitung zu.')]
     protected bool $consent = false;
 
     #[ORM\Column(type: 'text')]
+    #[Assert\NotBlank(message: 'Bitte geben Sie eine Nachricht ein.')]
+    #[Assert\Length(min: 10, max: 5000, minMessage: 'Die Nachricht muss mindestens 10 Zeichen lang sein.', maxMessage: 'Die Nachricht darf höchstens 5000 Zeichen lang sein.')]
     protected string $message = '';
 
     #[ORM\Column(type: 'boolean')]
@@ -94,7 +104,7 @@ class FormContactEntity
 
     public function getEmail(): Address
     {
-        if (!$this->email) {
+        if (null === $this->email) {
             $this->email = new Address(
                 $this->emailAddress,
                 $this->name

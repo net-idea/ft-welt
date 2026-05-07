@@ -15,10 +15,24 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT_DIR"
 
-# Ensure Composer/Symfony auto-scripts run in production context
+# Ensure Symfony console commands run in production context
 export APP_ENV=prod
 export APP_DEBUG=0
 export SYMFONY_ENV=prod
+
+# Surface the failing step instead of silently exiting under `set -e`.
+CURRENT_STEP="initialization"
+
+on_error() {
+  local exit_code=$?
+  echo ""
+  echo "═══════════════════════════════════════════════════════"
+  echo "✗ Deployment FAILED during: ${CURRENT_STEP}"
+  echo "  (exit code: ${exit_code})"
+  echo "═══════════════════════════════════════════════════════"
+  exit "$exit_code"
+}
+trap on_error ERR
 
 echo "Starting deployment for Symfony + Webpack Encore..."
 echo "Environment: APP_ENV=$APP_ENV"
@@ -26,8 +40,10 @@ echo ""
 
 # 1st: check if composer is available and then install composer dependencies
 if command -v composer >/dev/null 2>&1; then
-  echo "[1/5] Installing Composer dependencies (no-dev, prod env)..."
-  composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+  CURRENT_STEP="composer install"
+
+  echo "[1/5] Installing Composer dependencies (no-dev, prod env, no auto-scripts)..."
+  composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts
   echo "✓ Composer dependencies installed"
 else
   echo "⚠ Composer not found. Skipping Composer install." >&2
@@ -36,6 +52,8 @@ fi
 echo ""
 
 # 2nd: check if yarn/npm is available and then install node dependencies
+CURRENT_STEP="node dependency install"
+
 if command -v yarn >/dev/null 2>&1; then
   echo "[2/5] Installing Node.js dependencies (yarn)..."
   yarn install --immutable 2>/dev/null || yarn install --frozen-lockfile 2>/dev/null || yarn install
@@ -51,6 +69,8 @@ fi
 echo ""
 
 # 3rd: check if yarn/npm is available and then build assets
+CURRENT_STEP="webpack encore production build"
+
 if command -v yarn >/dev/null 2>&1; then
   echo "[3/5] Building production assets with Webpack Encore (yarn)..."
   yarn run build
@@ -67,6 +87,8 @@ fi
 echo ""
 
 # 4th: check if php is available and then run database migrations
+CURRENT_STEP="database migrations"
+
 if [ "${SKIP_MIGRATIONS:-false}" = "true" ]; then
   echo "[4/5] Skipping database migrations (SKIP_MIGRATIONS=true)"
 else
@@ -87,9 +109,12 @@ fi
 echo ""
 
 # 5th: check if php is available and then clear & warmup symfony cache
+CURRENT_STEP="symfony cache clear & warmup"
+
 if command -v php >/dev/null 2>&1; then
   echo "[5/5] Clearing & warming Symfony cache (prod)..."
-  php bin/console cache:clear --env=prod --no-debug --no-warmup
+  php bin/console cache:clear --env=prod --no-warmup
+  mkdir -p "$ROOT_DIR/var/cache/prod/doctrine/orm"
   php bin/console cache:warmup --env=prod
   echo "✓ Symfony cache cleared and warmed"
 else
