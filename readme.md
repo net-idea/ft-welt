@@ -1,665 +1,338 @@
-# Fenster & Türen-Welt - Symfony 7.4 Web Application
+<div align="center">
 
-> **Premium e-commerce platform for windows and doors**  
-> Symfony 7.4 • Bootstrap 5 • Webpack Encore • Docker-ready
+# Fenster & Türen-Welt
 
----
+**The website of [ft-welt.de](https://ft-welt.de) — windows, doors, planning and installation in Berlin.**
 
-## 📋 Table of Contents
+A lean Symfony application with file-based pages, a spam-hardened contact form and a TypeScript/Sass frontend.
 
-1. [Quick Start](#-quick-start)
-2. [System Requirements](#-system-requirements)
-3. [Project Structure](#-project-structure)
-4. [Installation](#-installation)
-5. [Starting the Development Environment](#-starting-the-development-environment)
-6. [Development Guide](#-development-guide)
-7. [Deployment](#-deployment)
-8. [Docker Support](#-docker-support)
-9. [Troubleshooting](#-troubleshooting)
-10. [Support & Contact](#-support--contact)
+[![PHP](https://img.shields.io/badge/PHP-%E2%89%A5%208.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Symfony](https://img.shields.io/badge/Symfony-8.0-000000?logo=symfony&logoColor=white)](https://symfony.com/)
+[![Doctrine ORM](https://img.shields.io/badge/Doctrine%20ORM-3-FC6A31)](https://www.doctrine-project.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Webpack Encore](https://img.shields.io/badge/Webpack%20Encore-5-8DD6F9?logo=webpack&logoColor=black)](https://symfony.com/doc/current/frontend.html)
+[![PHPUnit](https://img.shields.io/badge/tests-PHPUnit%2012-3C9CD7)](https://phpunit.de/)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%204-4F5B93)](https://phpstan.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](license)
 
----
+[Quick start](#-quick-start) · [Features](#-features) · [Contact form](#-contact-form--spam-protection) · [Console commands](#-console-commands) · [Deployment](#-deployment)
 
-## 🚀 Quick Start
+<img src="docs/screenshot-home.jpg" alt="Homepage of Fenster & Türen-Welt" width="820" />
 
-Using the Startup Script (Recommended for Beginners):
-
-```bash
-cd ft-welt.de
-./develop.sh
-```
-
-Then open your browser: **http://localhost:8000**
-
-Using Docker (Recommended for Production):
-
-```bash
-cd ft-welt.de
-docker-compose up -d
-```
-
-Then open your browser: **http://localhost:8000**
+</div>
 
 ---
 
-## 💻 System Requirements
+## ✨ Features
 
-### Minimum Requirements
+- **File-based pages** — every page is a Twig template in `templates/pages/`; a Markdown file in `content/` works as a fallback. No CMS, no admin area.
+- **One place for page metadata** — titles, descriptions, navigation order, canonical URLs and Open Graph data live in [`content/_pages.php`](content/_pages.php).
+- **Contact form without CAPTCHA** — submitted as JSON, validated on the server, stored in the database and mailed to the owner (HTML and plain text).
+- **Layered spam protection** — honeypot fields, a signed time check and an invisible proof-of-work. Suspicious messages are quarantined, never silently lost.
+- **Console tools** — read delivered requests and the spam quarantine straight from the terminal.
+- **Typed frontend** — TypeScript, Sass and Bootstrap 5, bundled with Webpack Encore; Stimulus and Turbo are available.
+- **Quality gates** — PHPUnit, PHPStan, PHP-CS-Fixer, the TypeScript compiler, Stylelint, Prettier and Twig lint, bundled in a single [`pipeline.sh`](pipeline.sh).
 
-- **PHP:** 8.2 or higher
-- **Node.js:** 18 or higher
-- **Composer:** 2.5 or higher
-- **npm/yarn:** 9 or higher
+## 🧱 Tech stack
 
-### Optional Dependencies
+| Layer    | Technology                                                                          |
+| -------- | ----------------------------------------------------------------------------------- |
+| Backend  | PHP ≥ 8.4, Symfony 8.0, Twig 3, Symfony Mailer, Symfony Lock                        |
+| Data     | Doctrine ORM 3, DBAL 4, Doctrine Migrations — SQLite locally, MariaDB in production |
+| Frontend | TypeScript 5, Sass, Bootstrap 5.3, Font Awesome 7, Stimulus 3, Turbo 8              |
+| Build    | Webpack Encore 5, Yarn (classic lockfile)                                           |
+| Quality  | PHPUnit 12, PHPStan 2 (level 4), PHP-CS-Fixer, ESLint, Stylelint, Prettier          |
 
-- **Docker & Docker Compose** (for containerized environments)
-- **Symfony CLI** (for advanced development)
-- **Mailpit** (for email testing)
+## 🚀 Quick start
 
-### System Check
+### Prerequisites
 
-```bash
-php --version
-node --version
-npm --version
-composer --version
-```
+- PHP 8.4 or newer with `ctype`, `iconv` and `pdo_sqlite` (or `pdo_mysql`)
+- [Composer](https://getcomposer.org/) 2
+- Node.js 20 or newer and Yarn 1 (the lockfile is in the classic format)
+- Optional: Docker with Compose v2 for MariaDB, Mailpit and the database tools
 
----
-
-## 📁 Project Structure
-
-```
-ft-welt.de/
-│
-├── 📦 Backend Code
-│   ├── src/                          # PHP code (Symfony application)
-│   │   ├── Controller/               # Web controllers
-│   │   ├── Entity/                   # Database models
-│   │   ├── Form/                     # Form types
-│   │   └── Kernel.php                # Application kernel
-│   │
-│   ├── config/                       # Configuration files
-│   │   ├── packages/                 # Bundle configurations
-│   │   ├── routes.yaml               # URL routing
-│   │   └── services.yaml             # Service definitions
-│   │
-│   ├── migrations/                   # Database migrations
-│   ├── tests/                        # PHPUnit tests
-│   └── var/                          # Cache & log files
-│
-├── 🎨 Frontend Code
-│   ├── assets/                       # Webpack Encore assets
-│   │   ├── app.ts                    # Main entry point (JavaScript)
-│   │   ├── styles/
-│   │   │   ├── app.scss              # Main stylesheet
-│   │   │   ├── theme.scss            # Theme variables
-│   │   │   ├── buttons.scss          # Button styles
-│   │   │   ├── form.scss             # Form styles
-│   │   │   ├── navbar.scss           # Navigation styles
-│   │   │   ├── footer.scss           # Footer styles
-│   │   │   ├── header.scss           # Header styles
-│   │   │   ├── _variables.scss       # SCSS variables
-│   │   │   ├── _mixins.scss          # Reusable mixins
-│   │   │   └── prefixer.scss         # Browser vendor prefixes
-│   │   ├── scripts/                  # TypeScript modules
-│   │   │   ├── navbar.ts             # Navigation logic
-│   │   │   └── ...                   # Additional modules
-│   │   └── images/                   # Images & assets
-│   │
-│   ├── public/                       # Public web root
-│   │   ├── index.php                 # Front controller
-│   │   ├── build/                    # Compiled assets
-│   │   ├── images/                   # Image files
-│   │   └── *.png, *.ico              # Favicons
-│   │
-│   └── templates/                    # Twig templates
-│       ├── base.html.twig            # Master template
-│       ├── page/                     # Page templates
-│       ├── partials/                 # Reusable components
-│       │   ├── navbar.html.twig      # Navigation
-│       │   ├── footer.html.twig      # Footer
-│       │   └── ...
-│       └── email/                    # Email templates
-│
-├── 🔧 Configuration & Scripts
-│   ├── docker-compose.yaml           # Docker compose setup
-│   ├── Dockerfile                    # Container image definition
-│   ├── webpack.config.js             # Webpack Encore configuration
-│   ├── package.json                  # NPM dependencies
-│   ├── composer.json                 # PHP dependencies
-│   │
-│   ├── 📜 Shell Scripts
-│   │   ├── start-server.sh           # Quick start (development)
-│   │   ├── develop.sh                # Full development setup
-│   │   ├── deploy.sh                 # Production deployment
-│   │   │
-│   │   ├── _base.sh                  # Base utility functions
-│   │   ├── apache.sh                 # Apache configuration
-│   │   ├── nginx.sh                  # Nginx configuration
-│   │   ├── assets.sh                 # Asset management
-│   │   ├── composer.sh               # Composer commands
-│   │   ├── php-cs-fixer.sh           # Code formatting
-│   │   ├── phpstan.sh                # Code analysis
-│   │   ├── phpunit.sh                # Unit tests
-│   │   ├── lint.sh                   # Syntax checking
-│   │   └── ...
-│   │
-│   ├── .env                          # Environment variables template
-│   ├── .env.local                    # Local overrides (not committed)
-│   └── .gitignore                    # Git ignore rules
-│
-├── 📚 Documentation
-│   ├── README.md                     # This file
-│   ├── biome.json                    # JavaScript formatter config
-│   ├── phpunit.xml.dist              # PHPUnit configuration
-│   ├── phpstan.neon                  # PHPStan configuration
-│   ├── phpstan.dist.neon             # PHPStan defaults
-│   ├── ecs.php                       # Code style configuration
-│   └── importmap.php                 # Asset mapping
-│
-└── 📦 Dependencies
-    ├── vendor/                       # Composer packages (not committed)
-    ├── node_modules/                 # NPM packages (not committed)
-    └── yarn.lock                     # Yarn lock file
-```
-
----
-
-## 🔨 Installation
-
-### 1. Clone the Repository
+### Install and run
 
 ```bash
-git clone <repository-url>
-cd ft-welt.de
-```
+git clone git@github.com:net-idea/ft-welt.git
+cd ft-welt
 
-### 2. Install Dependencies
-
-#### Automated Setup (Recommended)
-
-```bash
-./develop.sh
-```
-
-This automatically:
-
-- Installs Composer packages
-- Installs NPM/Yarn packages
-- Warms up Symfony cache
-- Optionally runs database migrations
-- Compiles assets
-- Starts dev server and webpack watcher
-
-#### Manual Installation
-
-```bash
-# PHP dependencies
+cp .env.dist .env          # then set APP_SECRET and the mail settings
 composer install
-
-# JavaScript/Node dependencies
 yarn install
+yarn dev                   # build assets once (use `yarn watch` while developing)
 
-# Warm up Symfony cache
-php bin/console cache:clear
-php bin/console cache:warmup
-```
-
-### 3. Configure Environment
-
-Create `.env.local` in the project root:
-
-```bash
-cp .env .env.local
-```
-
-Update the configuration as needed:
-
-```env
-APP_ENV=dev
-APP_DEBUG=1
-APP_SECRET=your-secret-key-here
-
-# Database
-DATABASE_URL="sqlite:///%kernel.project_dir%/var/data.db"
-
-# Email (development)
-MAILER_DSN=smtp://localhost:1025
-```
-
----
-
-## ▶️ Starting the Development Environment
-
-### Option 1: Quick Start Script
-
-```bash
-./start-server.sh
-```
-
-✅ Automatically starts:
-
-- PHP built-in server (port 8000)
-- Webpack Encore watcher (port 8080)
-- Assets compile automatically on changes
-
-### Option 2: Full Development Setup
-
-```bash
-./develop.sh
-```
-
-✅ Additionally:
-
-- Installs dependencies if needed
-- Offers database migration options
-- Detailed error output
-
-### Option 3: Using Symfony CLI
-
-```bash
-# Terminal 1: Watch assets
-npm run watch
-
-# Terminal 2: Start Symfony server
-symfony server:start
-```
-
-### Option 4: Docker Container
-
-```bash
-docker-compose up -d
-```
-
-Services:
-
-- **Web Server:** http://localhost:8000
-- **Node Dev Server:** http://localhost:8080
-
----
-
-## 🛠 Development Guide
-
-### Compiling Assets
-
-```bash
-# Development build
-npm run dev
-
-# Watch mode (auto-compile on changes)
-npm run watch
-
-# Production build
-npm run build
-```
-
-### Managing Cache
-
-```bash
-# Clear cache
-php bin/console cache:clear
-
-# Warm up cache
-php bin/console cache:warmup
-
-# Both at once
-php bin/console cache:clear && php bin/console cache:warmup
-```
-
-### Database Management
-
-```bash
-# Create a new migration
-php bin/console make:migration
-
-# Run migrations
 php bin/console doctrine:migrations:migrate
-
-# Check migration status
-php bin/console doctrine:migrations:status
+php -S 127.0.0.1:8000 -t public
 ```
 
-### View Routes
+Open <http://127.0.0.1:8000>. Out of the box the app uses a SQLite database in `var/`.
+
+> [!IMPORTANT]
+> The contact form sends real e-mails with whatever `MAILER_DSN` resolves to. For local work, point it at Mailpit (`smtp://localhost:1025`) or switch it off with `null://null`.
+
+### Guided setup
+
+[`develop.sh`](develop.sh) does the steps above for you and asks which environment you want:
 
 ```bash
-php bin/console debug:router
+./develop.sh        # add -d to run the Docker stack detached
 ```
 
-### Code Quality
+| Choice | What it starts                                                                                |
+| ------ | --------------------------------------------------------------------------------------------- |
+| `1`    | Host PHP and Yarn, MariaDB in Docker, Encore dev server on port 8080, PHP server on port 8000 |
+| `2`    | The full Docker Compose stack (see [Docker](#-docker))                                        |
+
+## ⚙️ Configuration
+
+All settings are environment variables. [`.env.dist`](.env.dist) is the committed template; `.env` and `.env.local` stay out of Git.
+
+| Variable                                                                                                        | Purpose                                                        |
+| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `APP_ENV`, `APP_SECRET`                                                                                         | Symfony environment and secret (also signs the spam challenge) |
+| `DATABASE_URL`                                                                                                  | Doctrine connection; defaults to SQLite in `var/`              |
+| `DB`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`                                                 | Database parts used by the Docker stack                        |
+| `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_ENCRYPTION`, `MAIL_USER`, `MAIL_PASSWORD`                        | SMTP parts, combined into `MAILER_DSN`                         |
+| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`                                                                           | Sender of all outgoing mails                                   |
+| `MAIL_TO_ADDRESS`, `MAIL_TO_NAME`                                                                               | Recipient of contact requests                                  |
+| `LOCK_DSN`                                                                                                      | Symfony Lock store (`flock` by default)                        |
+| `APP_NAME`, `NGINX_PORT`, `NODE_PORT`, `ADMINER_PORT`, `PHPMYADMIN_PORT`, `MAILER_SMTP_PORT`, `MAILER_WEB_PORT` | Container prefix and ports of the Docker stack                 |
+
+## 📄 Pages and content
+
+Routing is deliberately small: `/` and `/{slug}` are handled by [`ContentController`](src/Controller/ContentController.php), which looks for
+
+1. `templates/pages/{slug}.html.twig`, then
+2. `content/{slug}.md` (rendered with Parsedown),
+
+and answers with a 404 otherwise. The contact page has its own controller.
+
+To add a page, create the template and register it in [`content/_pages.php`](content/_pages.php):
+
+```php
+'referenzen' => [
+    'title'       => 'Referenzen',
+    'description' => 'Ausgewählte Projekte von Fenster & Türen-Welt.',
+    'nav'         => true,
+    'nav_label'   => 'Referenzen',
+    'nav_order'   => 45,
+    'canonical'   => '/referenzen',
+    'robots'      => 'index,follow',
+],
+```
+
+Entries with `nav => true` appear in the main navigation, sorted by `nav_order`.
+
+## 📨 Contact form & spam protection
+
+The form on `/kontakt` posts JSON to `POST /api/contact`. There is no CAPTCHA and no third-party service; visitors never see any of the checks.
+
+```mermaid
+flowchart TD
+    A[Visitor opens /kontakt] --> B[Server renders the form<br/>with a signed challenge]
+    B --> C[Browser solves the proof-of-work<br/>in the background]
+    C --> D[POST /api/contact]
+    D --> E{Session rate limit}
+    E -- too many --> F[429]
+    E -- ok --> G{Form valid?<br/>CSRF, fields}
+    G -- no --> H[422 with field errors]
+    G -- yes --> I{Honeypot empty and<br/>challenge solved?}
+    I -- yes --> J[Stored and mailed to the owner]
+    I -- no --> K[Stored in quarantine,<br/>no mail]
+    J --> L[Success message]
+    K --> L
+```
+
+| Layer         | How it works                                                                                                         |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Honeypot      | Two decoy fields that look like regular inputs in the markup and are hidden by the stylesheet only                   |
+| Time check    | The challenge carries an HMAC-signed timestamp; submissions faster than 3 seconds or older than 24 hours are suspect |
+| Proof-of-work | The browser finds a counter so that `sha256(challenge.counter)` starts with 14 zero bits; each challenge works once  |
+| Rate limit    | Per session: one submission every 30 seconds, at most 10 per hour                                                    |
+| Quarantine    | Suspected spam is stored with the failed checks and not mailed; the sender gets the regular success message          |
+
+The reasons stored with a quarantined submission:
+
+| Reason              | Meaning                                              |
+| ------------------- | ---------------------------------------------------- |
+| `honeypot`          | A decoy field was filled in                          |
+| `too_fast`          | Sent less than 3 seconds after the form was rendered |
+| `pow_missing`       | No proof-of-work solution (JavaScript did not run)   |
+| `pow_invalid`       | Wrong proof-of-work solution                         |
+| `challenge_missing` | The challenge field was not sent at all              |
+| `challenge_invalid` | Malformed or tampered challenge                      |
+| `challenge_expired` | Challenge older than 24 hours                        |
+| `challenge_reused`  | Challenge was already used for another submission    |
+
+The server side lives in [`FormChallengeService`](src/Service/FormChallengeService.php) and [`FormContactService`](src/Service/FormContactService.php), the browser side in [`proof-of-work.ts`](assets/scripts/proof-of-work.ts).
+
+## 🖥 Console commands
 
 ```bash
-# PHPStan (static analysis)
-vendor/bin/phpstan analyse
-# or
-./phpstan.sh
+# Requests that were delivered
+php bin/console app:contact:list
+php bin/console app:contact:list 42            # one request in full
 
-# Check code style
-vendor/bin/ecs check
-# or
-./php-cs-fixer.sh
+# Suspected spam held back in quarantine
+php bin/console app:contact:quarantine
+php bin/console app:contact:quarantine 17      # one entry in full
 
-# Automatically fix code style
-vendor/bin/ecs check --fix
-
-# SCSS linting
-npm run lint:scss
+# Both accept --limit (default 50)
+php bin/console app:contact:list --limit=200
 ```
 
-### Running Tests
+On the production server, add `--env=prod`.
+
+## 🧪 Quality
 
 ```bash
-# All tests
-php bin/phpunit
-
-# Specific test file
-php bin/phpunit tests/Controller/HomeControllerTest.php
-
-# With coverage report
-php bin/phpunit --coverage-html=var/coverage
+./pipeline.sh              # everything below, in the order CI would run it
+./phpunit.sh               # PHPUnit; arguments are passed through (--filter, a path)
+./lint.sh                  # apply fixes where possible, verify the rest
+./lint.sh --check          # verify only, no writes
 ```
 
----
+`pipeline.sh` validates `composer.json`, installs dependencies, runs PHP-CS-Fixer, PHPStan, the TypeScript check, Stylelint, the production asset build, PHPUnit, Twig lint and Prettier.
+
+Tests live in `tests/` and use a separate SQLite database (`var/data_test.db`) that is rebuilt for every test.
+
+## 🗄 Database
+
+Two tables hold the contact requests: `form_contact` and `form_submission_meta` (IP, user agent, time, host).
+
+```bash
+php bin/console doctrine:migrations:migrate     # apply migrations
+php bin/console doctrine:migrations:status      # show what is pending
+php bin/console doctrine:schema:validate        # compare mapping and database
+```
+
+Migrations use Doctrine's schema API instead of raw SQL, so the same file runs on SQLite and MariaDB.
 
 ## 📦 Deployment
 
-### Production Build
+Production runs on a Plesk server. A push to `main` reaches the server through Plesk's Git integration and a GitHub webhook, which then runs [`deploy.sh`](deploy.sh):
+
+1. `composer install --no-dev --optimize-autoloader`
+2. `yarn install`
+3. `yarn build` (production assets)
+4. `doctrine:migrations:migrate` (skipped when no migration exists)
+5. `cache:clear` and `cache:warmup` for `prod`
 
 ```bash
-./deploy.sh
+./deploy.sh                          # regular deployment
+SKIP_MIGRATIONS=true ./deploy.sh     # leave the database untouched
 ```
 
-The script:
+> [!WARNING]
+> Every push to `main` goes live and runs pending migrations. Back up the database before deploying a schema change.
 
-1. ✅ Installs Composer dependencies (no dev packages)
-2. ✅ Installs NPM dependencies
-3. ✅ Compiles assets for production
-4. ✅ Runs database migrations
-5. ✅ Clears and warms Symfony cache
-6. ✅ Sets APP_ENV to `prod`
+The document root is `public/`; [`public/.htaccess`](public/.htaccess) routes requests to the front controller on Apache. Sample virtual host files for Apache and nginx are in [`server/`](server).
 
-### Manual Deployment
+## 🐳 Docker
+
+The Compose setup is split into small files that [`docker-list.sh`](docker-list.sh) combines depending on `DB` (`mariadb` or `postgres`).
+
+| Service            | Image                | Default port            |
+| ------------------ | -------------------- | ----------------------- |
+| `php`              | `php:8.4-fpm-alpine` | —                       |
+| `nginx`            | `nginx:alpine`       | 8000                    |
+| `node`             | `node:20-alpine`     | 8080                    |
+| `mariadb`          | `mariadb:11.4.3`     | 3306                    |
+| `mailer` (Mailpit) | `axllent/mailpit`    | 1025 (SMTP), 8025 (web) |
+| `adminer`          | `adminer`            | 8091                    |
+| `phpmyadmin`       | `arm64v8/phpmyadmin` | 8092                    |
 
 ```bash
-# 1. PHP dependencies
-composer install --no-dev --prefer-dist --optimize-autoloader
-
-# 2. Node dependencies
-npm ci
-
-# 3. Compile assets
-npm run build
-
-# 4. Update database
-php bin/console doctrine:migrations:migrate --no-interaction
-
-# 5. Warm cache
-php bin/console cache:warmup --env=prod
+./docker-start.sh       # start the stack
+./docker-test.sh        # health check and endpoint overview
+./docker-stop.sh        # stop it
+./docker-delete.sh      # remove containers, networks, volumes and database files
 ```
 
-### Deploying to Production Server
+> [!WARNING]
+> The full stack does not build from a fresh clone yet: `docker-compose.yaml` mounts `docker/nginx/default.conf`, which is not in the repository, and the `Dockerfile` copies `webpack.config.js` while the file is named `webpack.config.cjs`. Until that is fixed, use the local setup from the quick start.
+
+## 🧰 Scripts
+
+| Script                                    | Purpose                                                        |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| `develop.sh`                              | Guided development setup (local or Docker)                     |
+| `deploy.sh`                               | Production deployment                                          |
+| `pipeline.sh`                             | All quality checks in one run                                  |
+| `lint.sh`, `php-cs-fixer.sh`              | Fix or check code style (`--check` to verify only)             |
+| `phpunit.sh`                              | Run the test suite                                             |
+| `clear-cache.sh`                          | Clear the `dev` and `test` caches                              |
+| `php.sh`, `yarn.sh`                       | Run PHP or Yarn inside the Docker containers                   |
+| `database.sh`                             | Start only the database container                              |
+| `database-init.sh`, `database-migrate.sh` | Run migrations locally (`--local`) or in Docker                |
+| `database-backup.sh`                      | Dump the Docker database, or restore one with `--restore FILE` |
+| `optimize-images.sh`                      | Optimise images in `assets/images` and create WebP versions    |
+
+## 📁 Project structure
+
+```
+├── assets/                 Frontend sources
+│   ├── app.ts              Entry point
+│   ├── scripts/            TypeScript modules (contact form, proof-of-work, navbar, …)
+│   └── styles/             Sass partials
+├── config/                 Symfony configuration
+├── content/_pages.php      Page metadata and navigation
+├── migrations/             Doctrine migrations
+├── public/                 Web root (front controller, images, built assets)
+├── server/                 Sample Apache and nginx virtual hosts
+├── src/
+│   ├── Command/            Console commands
+│   ├── Controller/         Content and contact controllers
+│   ├── Entity/             Doctrine entities
+│   ├── Form/               Contact form type
+│   ├── Repository/         Doctrine repositories
+│   └── Service/            Contact form, spam challenge, mail and navigation
+├── templates/
+│   ├── pages/              One template per page
+│   ├── partials/           Header, navigation, footer
+│   └── email/              Mail templates (HTML and text)
+└── tests/                  PHPUnit tests
+```
+
+## 🩺 Troubleshooting
+
+<details>
+<summary><b>Pages render without styles or scripts</b></summary>
+
+The compiled assets in `public/build/` are missing. Run `yarn dev` (or `yarn build`).
+
+</details>
+
+<details>
+<summary><b><code>yarn</code> complains that the package is not in the lockfile</b></summary>
+
+`yarn.lock` is in the Yarn 1 format. Newer Yarn versions (2+, for example through Corepack) reject it. Use Yarn 1, or call Encore directly:
 
 ```bash
-# SSH to server
-ssh user@example.com
-
-# Run deployment
-cd /var/www/html
-./deploy.sh
-
-# Or automatic with git hooks
-git push production main  # triggers automatic deployment
+npx encore production --config webpack.config.cjs
 ```
 
----
+</details>
 
-## 🐳 Docker Support
+<details>
+<summary><b>Contact requests are mailed but not stored</b></summary>
 
-### Docker Compose Services
+The database tables are missing. Run `php bin/console doctrine:migrations:migrate`. Details are in `var/log/`.
 
-```yaml
-php         # PHP 8.3 FPM container
-nginx       # Web server (port 8000)
-node        # Node.js dev server (port 8080)
-```
+</details>
 
-### Starting Docker
+<details>
+<summary><b>A change to forms or configuration has no effect</b></summary>
 
-```bash
-# Start in background
-docker-compose up -d
+Clear the caches with `./clear-cache.sh`.
 
-# View logs
-docker-compose logs -f
+</details>
 
-# Access PHP container
-docker-compose exec php bash
+## 📜 License
 
-# Build assets
-docker-compose exec node npm run build
+Released under the [MIT License](license). © 2025 Adam Ibrom
 
-# Run tests
-docker-compose exec php php bin/phpunit
-
-# Stop containers
-docker-compose down
-```
-
-### Docker for Production
-
-```bash
-# Build image
-docker build -t ft-welt:latest .
-
-# Run container
-docker run -d \
-  -p 8000:80 \
-  -v /data/uploads:/var/www/html/public/uploads \
-  -e APP_ENV=prod \
-  -e DATABASE_URL="postgresql://..." \
-  ft-welt:latest
-```
-
----
-
-## 🧪 Database & Email
-
-### Database (SQLite for Development)
-
-SQLite database is automatically created:
-
-```
-var/data.db
-```
-
-For production: Configure PostgreSQL or MySQL in `.env.local`:
-
-```env
-DATABASE_URL="postgresql://user:pass@localhost:5432/ft_welt"
-```
-
-### Email Testing (Mailpit)
-
-```bash
-# Start Mailpit with Docker
-docker run -d -p 1025:1025 -p 8025:8025 axllent/mailpit
-
-# Configure mailer (.env.local)
-MAILER_DSN=smtp://localhost:1025
-
-# Open web interface
-# http://localhost:8025
-```
-
----
-
-## 🐛 Troubleshooting
-
-### Issue: "Assets not found"
-
-```bash
-npm run dev
-php bin/console cache:clear
-```
-
-### Issue: "Permission Denied" on var/ directory
-
-```bash
-chmod -R 777 var/
-# or for production:
-chown -R www-data:www-data var/
-chmod -R 755 var/
-```
-
-### Issue: "Doctrine migrations missing"
-
-```bash
-# Create migrations directory
-mkdir migrations
-
-# Clear cache
-php bin/console cache:clear
-```
-
-### Issue: "Composer out of memory"
-
-```bash
-# Give Composer more RAM
-COMPOSER_MEMORY_LIMIT=-1 composer install
-```
-
-### Issue: "NPM modules not found"
-
-```bash
-# Clear cache
-npm cache clean --force
-
-# Reinstall
-rm -rf node_modules package-lock.json
-npm install
-```
-
-### Issue: "Docker port already in use"
-
-```bash
-# Change port in docker-compose.yaml
-ports:
-  - '9000:80'  # 8000 → 9000
-
-# Or stop other container
-docker ps
-docker stop <container-id>
-```
-
-### Viewing Logs
-
-```bash
-# Symfony logs
-tail -f var/log/dev.log
-tail -f var/log/prod.log
-
-# PHP-FPM logs (Docker)
-docker-compose logs -f php
-
-# Nginx logs (Docker)
-docker-compose logs -f nginx
-```
-
----
-
-## 📊 Monitoring & Debugging
-
-### Symfony Debug Toolbar
-
-In development mode:
-
-- Press `Ctrl + Shift + E` to open profiler
-- View: Requests, queries, performance metrics
-
-### Debug Console
-
-```bash
-# Interactive Symfony console
-php bin/console tinker
-
-# Examples:
-$user = $entityManager->find('App\Entity\User', 1);
-echo $user->getEmail();
-```
-
-### Performance Profiling
-
-```bash
-# Check execution times
-tail -100 var/log/dev.log | grep "Execution time"
-
-# View Doctrine queries
-# Enable in config/services.yaml:
-# profiler: { enabled: true }
-```
-
----
-
-## 📚 Additional Resources
-
-### Official Documentation
-
-- [Symfony 7.4 Docs](https://symfony.com/doc/7.4/index.html)
-- [Webpack Encore](https://symfony.com/doc/current/frontend.html)
-- [Bootstrap 5](https://getbootstrap.com/docs/5.3/)
-- [Doctrine ORM](https://www.doctrine-project.org/)
-
-### Common Tasks
-
-- [Creating Routes](https://symfony.com/doc/7.4/routing.html)
-- [Creating Entities](https://symfony.com/doc/7.4/doctrine.html)
-- [Creating Forms](https://symfony.com/doc/7.4/forms.html)
-- [Sending Emails](https://symfony.com/doc/7.4/mailer.html)
-- [Building APIs](https://symfony.com/doc/7.4/serializer.html)
-
----
-
-## 📞 Support & Contact
-
-### Technical Support
-
-- **Email:** mail@ft-welt.de
-- **Phone:** +49 (0)157 - 81 61 20 54
-- **Office:** +49 (0)30 - 39 80 59 53
-
-### Reporting Issues
-
-Please provide:
-
-1. What you were trying to do
-2. Complete error message
-3. Your system info (OS, PHP version, etc.)
-4. Relevant log files from `var/log/dev.log` or `var/log/prod.log`
-
-### Feature Requests & Questions
-
-- Contact the development team via email
-- Describe the feature in detail
-- Include use case examples
-
----
-
-## 📋 Getting Started Checklist
-
-- [ ] Repository cloned
-- [ ] Dependencies installed (`composer install` & `npm install`)
-- [ ] `.env.local` created and configured
-- [ ] Development server started (`./start-server.sh` or `./develop.sh`)
-- [ ] Website loads at http://localhost:8000
-- [ ] Contact form functions correctly
-- [ ] Assets load (CSS/JS/images)
-- [ ] Tests pass (`./phpunit.sh`)
-
----
-
-## 🎉 Ready to Go!
-
-Your Symfony 7.4 application is ready for development and deployment!
-
-**Happy coding!** 🚀
+Built and maintained by [net-idea](https://github.com/net-idea) for [Fenster & Türen-Welt](https://ft-welt.de).

@@ -227,7 +227,9 @@ input.is-invalid {
   }
 }
 
-// Honeypot field (hidden anti-spam)
+// Honeypot rows (hidden anti-spam). `display: none` keeps them out of the tab
+// order, away from screen readers and from browser autofill; the markup itself
+// carries no hint that these are traps.
 .rep {
   display: none !important;
 }

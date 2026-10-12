@@ -6,11 +6,15 @@ namespace App\Tests\Integration;
 
 use App\Entity\FormContactEntity;
 use App\Repository\FormContactRepository;
+use App\Service\FormChallengeService;
 use App\Tests\DatabaseTestCase;
+use App\Tests\FormChallengeSolverTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
 class ContactFormIntegrationTest extends DatabaseTestCase
 {
+    use FormChallengeSolverTrait;
+
     public function testCompleteContactFormSubmissionFlow(): void
     {
         $client = static::createClient();
@@ -29,7 +33,7 @@ class ContactFormIntegrationTest extends DatabaseTestCase
                 'message' => 'This is an integration test message with more than 10 characters',
                 'consent' => true,
                 '_token'  => $csrfToken,
-            ],
+            ] + self::issueSolvedChallenge(static::getContainer()->get(FormChallengeService::class)),
         ]);
 
         // Step 3: Check JSON response
@@ -63,6 +67,7 @@ class ContactFormIntegrationTest extends DatabaseTestCase
             strtolower($submission->getMessage()),
         );
         $this->assertTrue($submission->getConsent());
+        $this->assertFalse($submission->isQuarantined(), 'A solved challenge must not end up in quarantine');
 
         // Verify metadata was saved
         $meta = $submission->getMeta();

@@ -26,13 +26,16 @@ class FormContactService extends AbstractFormService
         private readonly MailManService $mailMan,
         private readonly EntityManagerInterface $em,
         private readonly LoggerInterface $logger,
+        private readonly FormChallengeService $challenges,
     ) {
     }
 
     public function getForm(): FormInterface
     {
         if (null === $this->form) {
-            $this->form = $this->forms->create(FormContactType::class, new FormContactEntity());
+            $this->form = $this->forms->create(FormContactType::class, new FormContactEntity(), [
+                'challenge' => $this->challenges->issue(),
+            ]);
         }
 
         return $this->form;
@@ -88,14 +91,13 @@ class FormContactService extends AbstractFormService
         /** @var FormContactEntity $contactForm */
         $contactForm = $form->getData();
 
-        if ('' !== $honey || '' !== trim($contactForm->getEmailrep())) {
+        $honeypotFilled = '' !== $honey || '' !== trim($contactForm->getEmailrep());
+
+        if ($honeypotFilled && !$form->isValid()) {
             $this->rateLimitTickNow($session, self::SESSION_RATE_KEY);
 
-            // Pretend success
-            return new JsonResponse([
-                'status'  => 'success',
-                'message' => 'Vielen Dank für Ihre Nachricht. Wir haben diese erhalten. Sollten Sie innerhalb von 48 Stunden keine Antwort von uns erhalten, melden Sie sich bitte erneut – gelegentlich kann auch digital etwas verloren gehen.',
-            ]);
+            // Nothing storable; pretend success
+            return $this->sentResponse();
         }
 
         if (!$form->isValid()) {
@@ -146,6 +148,21 @@ class FormContactService extends AbstractFormService
             );
         }
 
+        // Spam checks: suspicious submissions are quarantined (stored, not mailed) instead of rejected
+        $spamReasons = $honeypotFilled ? ['honeypot'] : [];
+        $challengeFailure = $this->challenges->verify(
+            (string) $form->get('challenge')->getData(),
+            (string) $form->get('solution')->getData(),
+        );
+
+        if (null !== $challengeFailure) {
+            $spamReasons[] = $challengeFailure;
+        }
+
+        if ([] !== $spamReasons) {
+            $contactForm->quarantine($spamReasons);
+        }
+
         // Prepare meta-data
         $meta = (new FormSubmissionMetaEntity())
             ->setIp((string) $request->server->get('REMOTE_ADDR', ''))
@@ -165,6 +182,21 @@ class FormContactService extends AbstractFormService
             $this->logger->error('Contact form database error', ['exception' => $dbException]);
         }
 
+        if ($contactForm->isQuarantined()) {
+            $context = ['reasons' => $spamReasons, 'email' => $contactForm->getEmailAddress(), 'ip' => $meta->getIp()];
+
+            if ($storedInDatabase) {
+                $this->logger->notice('Contact form submission quarantined', $context);
+            } else {
+                $this->logger->error('Contact form submission quarantined but not stored', $context);
+            }
+
+            $this->rateLimitTickNow($session, self::SESSION_RATE_KEY);
+
+            // Pretend success
+            return $this->sentResponse();
+        }
+
         // Send email
         $mailDeliveryFailed = false;
 
@@ -177,9 +209,10 @@ class FormContactService extends AbstractFormService
             if (!$storedInDatabase) {
                 return new JsonResponse(
                     [
-                        'status'  => 'error',
-                        'code'    => 'mail',
-                        'message' => 'Leider konnten wir Ihre Nachricht technisch nicht übermitteln. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt eine E‑Mail. Wir entschuldigen uns für die Unannehmlichkeiten.',
+                        'status'    => 'error',
+                        'code'      => 'mail',
+                        'message'   => 'Leider konnten wir Ihre Nachricht technisch nicht übermitteln. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt eine E‑Mail. Wir entschuldigen uns für die Unannehmlichkeiten.',
+                        'challenge' => $this->challenges->issue(),
                     ],
                     500,
                 );
@@ -192,17 +225,28 @@ class FormContactService extends AbstractFormService
         if ($mailDeliveryFailed) {
             return new JsonResponse(
                 [
-                    'status'  => 'success',
-                    'code'    => 'stored',
-                    'message' => 'Vielen Dank für Ihre Nachricht! Ihre Anfrage wurde sicher gespeichert. Die direkte Weiterleitung per E‑Mail war vorübergehend nicht verfügbar, wir kümmern uns aber trotzdem darum. Sollten Sie innerhalb von 48 Stunden keine Rückmeldung erhalten, schreiben Sie uns bitte direkt an post@ft-welt.de.',
+                    'status'    => 'success',
+                    'code'      => 'stored',
+                    'message'   => 'Vielen Dank für Ihre Nachricht! Ihre Anfrage wurde sicher gespeichert. Die direkte Weiterleitung per E‑Mail war vorübergehend nicht verfügbar, wir kümmern uns aber trotzdem darum. Sollten Sie innerhalb von 48 Stunden keine Rückmeldung erhalten, schreiben Sie uns bitte direkt an post@ft-welt.de.',
+                    'challenge' => $this->challenges->issue(),
                 ],
             );
         }
 
+        return $this->sentResponse();
+    }
+
+    /**
+     * The regular "message sent" answer. Quarantined submissions get the very same answer (including
+     * a fresh challenge for the next message) so that senders cannot tell they were held back.
+     */
+    private function sentResponse(): JsonResponse
+    {
         return new JsonResponse([
-            'status'  => 'success',
-            'code'    => 'sent',
-            'message' => 'Vielen Dank für Ihre Nachricht! Wir sind ein Team und melden uns in der Regel innerhalb von 48 Stunden bei Ihnen. Sollten Sie keine Rückmeldung erhalten, schreiben Sie uns bitte erneut – manchmal geht auch digital etwas verloren.',
+            'status'    => 'success',
+            'code'      => 'sent',
+            'message'   => 'Vielen Dank für Ihre Nachricht! Wir sind ein Team und melden uns in der Regel innerhalb von 48 Stunden bei Ihnen. Sollten Sie keine Rückmeldung erhalten, schreiben Sie uns bitte erneut – manchmal geht auch digital etwas verloren.',
+            'challenge' => $this->challenges->issue(),
         ]);
     }
 

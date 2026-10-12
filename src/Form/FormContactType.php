@@ -7,6 +7,7 @@ use App\Entity\FormContactEntity;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -83,31 +84,39 @@ class FormContactType extends AbstractType
                 'attr'       => ['class' => 'form-check-input'],
                 'label_attr' => ['class' => 'form-check-label'],
             ])
-          // spam traps
+          // spam traps: the markup must look like regular fields, they are hidden by the stylesheet only
             ->add('emailrep', TextType::class, [
-                'label'      => false,
+                'label'      => 'E‑Mail wiederholen',
                 'required'   => false,
                 'empty_data' => '',
                 'attr'       => [
                     'autocomplete' => 'off',
-                    'tabindex'     => '-1',
-                    'class'        => 'visually-hidden',
-                    'aria-hidden'  => 'true',
-                    'style'        => 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;',
+                    'class'        => 'form-control',
                 ],
+                'label_attr' => ['class' => 'form-label'],
             ])
             ->add('website', TextType::class, [
-                'label'      => false,
+                'label'      => 'Webseite',
                 'mapped'     => false,
                 'required'   => false,
                 'empty_data' => '',
                 'attr'       => [
                     'autocomplete' => 'off',
-                    'tabindex'     => '-1',
-                    'class'        => 'visually-hidden',
-                    'aria-hidden'  => 'true',
-                    'style'        => 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;',
+                    'class'        => 'form-control',
                 ],
+                'label_attr' => ['class' => 'form-label'],
+            ])
+          // spam challenge: issued on render, solved by the browser before sending
+            ->add('challenge', HiddenType::class, [
+                'mapped'     => false,
+                'required'   => false,
+                'empty_data' => '',
+                'data'       => $options['challenge'],
+            ])
+            ->add('solution', HiddenType::class, [
+                'mapped'     => false,
+                'required'   => false,
+                'empty_data' => '',
             ]);
     }
 
@@ -118,6 +127,8 @@ class FormContactType extends AbstractType
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id'   => 'form_contact',
+            'challenge'       => '',
         ]);
+        $resolver->setAllowedTypes('challenge', 'string');
     }
 }

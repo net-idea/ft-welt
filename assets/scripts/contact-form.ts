@@ -1,3 +1,5 @@
+import { solveChallenge } from './proof-of-work';
+
 (function () {
   const form = document.querySelector<HTMLFormElement>('form[name="form_contact"]');
   const successEl = document.getElementById('contact-success');
@@ -10,6 +12,41 @@
   const contactForm = form;
 
   const submitBtn = contactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const challengeField = contactForm.querySelector<HTMLInputElement>(
+    '[name="form_contact[challenge]"]'
+  );
+  const solutionField = contactForm.querySelector<HTMLInputElement>(
+    '[name="form_contact[solution]"]'
+  );
+
+  let pendingSolution: Promise<string> | null = null;
+
+  // The spam challenge is solved once per challenge, in the background.
+  function prepareSolution(): Promise<string> {
+    if (pendingSolution === null) {
+      pendingSolution = solveChallenge(challengeField?.value ?? '');
+    }
+
+    return pendingSolution;
+  }
+
+  // Every challenge is valid for a single submission; the server hands out the next one.
+  function applyChallenge(challenge: string): void {
+    if (challengeField) {
+      challengeField.value = challenge;
+    }
+
+    if (solutionField) {
+      solutionField.value = '';
+    }
+
+    pendingSolution = null;
+  }
+
+  // Start as soon as the visitor touches the form so that sending is not delayed.
+  contactForm.addEventListener('focusin', () => {
+    void prepareSolution();
+  });
 
   function buildJsonPayload(): Record<string, string | boolean> {
     const payload: Record<string, string | boolean> = {};
@@ -101,9 +138,13 @@
     };
 
     const endpoint = contactForm.action || '/api/contact';
-    const payload = { form_contact: buildJsonPayload() };
 
     try {
+      if (solutionField) {
+        solutionField.value = await prepareSolution();
+      }
+
+      const payload = { form_contact: buildJsonPayload() };
       const response = await fetch(endpoint, {
         method: 'POST',
         body: JSON.stringify(payload),
@@ -119,6 +160,7 @@
         status?: string;
         message?: string;
         errors?: Record<string, string[]>;
+        challenge?: string;
       } = {};
 
       if (responseText.trim() !== '') {
@@ -130,6 +172,10 @@
             message: responseText,
           };
         }
+      }
+
+      if (data.challenge) {
+        applyChallenge(data.challenge);
       }
 
       if (response.ok && data.status === 'success') {

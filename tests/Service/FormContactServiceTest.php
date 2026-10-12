@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Service;
 
 use App\Entity\FormContactEntity;
+use App\Service\FormChallengeService;
 use App\Service\FormContactService;
 use App\Service\MailManService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -367,6 +368,124 @@ class FormContactServiceTest extends TestCase
         $this->assertSame('stored', $payload['code']);
     }
 
+    public function testHandleAjaxQuarantinesSubmissionThatFailsTheChallenge(): void
+    {
+        $stack = $this->makeJsonRequestStack([
+            'name'    => 'Bot User',
+            'email'   => 'bot@example.com',
+            'message' => 'Valid looking message without a solved challenge.',
+            'consent' => true,
+            'copy'    => true,
+        ]);
+
+        $mailMan = $this->createMock(MailManService::class);
+        $mailMan->expects($this->never())->method('sendContactForm');
+
+        $challenges = $this->createStub(FormChallengeService::class);
+        $challenges->method('verify')->willReturn(FormChallengeService::FAILURE_POW_MISSING);
+        $challenges->method('issue')->willReturn('next-challenge');
+
+        $stored = null;
+        $em = $this->createMock(EntityManagerInterface::class);
+        $em->expects($this->once())
+            ->method('persist')
+            ->willReturnCallback(static function (object $entity) use (&$stored): void {
+                $stored = $entity;
+            });
+
+        $svc = new FormContactService($this->makeFormFactory(), $stack, $mailMan, $em, new NullLogger(), $challenges);
+        $response = $svc->handleAjax();
+        $payload = json_decode($response->getContent(), true);
+
+        // The sender gets the regular answer
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertSame('success', $payload['status']);
+        $this->assertSame('sent', $payload['code']);
+        $this->assertSame('next-challenge', $payload['challenge']);
+
+        $this->assertInstanceOf(FormContactEntity::class, $stored);
+        $this->assertTrue($stored->isQuarantined());
+        $this->assertSame('pow_missing', $stored->getQuarantineReason());
+    }
+
+    public function testHandleAjaxQuarantinesSubmissionWithFilledHoneypot(): void
+    {
+        $stack = $this->makeJsonRequestStack([
+            'name'     => 'Bot User',
+            'email'    => 'bot@example.com',
+            'message'  => 'Valid looking message with a filled trap field.',
+            'consent'  => true,
+            'emailrep' => 'bot@example.com',
+        ]);
+
+        $mailMan = $this->createMock(MailManService::class);
+        $mailMan->expects($this->never())->method('sendContactForm');
+
+        $stored = null;
+        $em = $this->createMock(EntityManagerInterface::class);
+        $em->expects($this->once())
+            ->method('persist')
+            ->willReturnCallback(static function (object $entity) use (&$stored): void {
+                $stored = $entity;
+            });
+
+        // The challenge itself is fine here: the honeypot alone must be enough
+        $challenges = $this->createStub(FormChallengeService::class);
+
+        $svc = new FormContactService($this->makeFormFactory(), $stack, $mailMan, $em, new NullLogger(), $challenges);
+        $payload = json_decode($svc->handleAjax()->getContent(), true);
+
+        $this->assertSame('sent', $payload['code']);
+        $this->assertInstanceOf(FormContactEntity::class, $stored);
+        $this->assertTrue($stored->isQuarantined());
+        $this->assertSame('honeypot', $stored->getQuarantineReason());
+    }
+
+    public function testHandleAjaxDeliversSubmissionThatPassesAllChecks(): void
+    {
+        $stack = $this->makeJsonRequestStack([
+            'name'    => 'Real User',
+            'email'   => 'real@example.com',
+            'message' => 'A genuine request about new windows.',
+            'consent' => true,
+        ]);
+
+        $mailMan = $this->createMock(MailManService::class);
+        $mailMan->expects($this->once())
+            ->method('sendContactForm')
+            ->with($this->callback(static fn (FormContactEntity $contact): bool => !$contact->isQuarantined()
+                && null === $contact->getQuarantineReason()));
+
+        $svc = $this->makeServiceWithMocks($stack, $mailMan);
+
+        $this->assertSame('sent', json_decode($svc->handleAjax()->getContent(), true)['code']);
+    }
+
+    /**
+     * @param array<string, mixed> $formData
+     */
+    private function makeJsonRequestStack(array $formData): RequestStack
+    {
+        $session = new Session(new MockArraySessionStorage());
+        $session->start();
+
+        $request = new Request(
+            server: [
+                'CONTENT_TYPE'    => 'application/json',
+                'HTTP_HOST'       => '127.0.0.1',
+                'REMOTE_ADDR'     => '127.0.0.1',
+                'HTTP_USER_AGENT' => 'PHPUnit',
+            ],
+            content: (string) json_encode(['form_contact' => $formData], JSON_THROW_ON_ERROR),
+        );
+        $request->setSession($session);
+
+        $stack = new RequestStack();
+        $stack->push($request);
+
+        return $stack;
+    }
+
     private function makeFormFactory(): FormFactoryInterface
     {
         // For unit tests, we don't need CSRF protection - it causes issues with submit()
@@ -384,8 +503,9 @@ class FormContactServiceTest extends TestCase
         $forms = $this->makeFormFactory();
         $mailMan = $this->createStub(MailManService::class);
         $em = $this->createStub(EntityManagerInterface::class);
+        $challenges = $this->createStub(FormChallengeService::class);
 
-        return new FormContactService($forms, $stack, $mailMan, $em, new NullLogger());
+        return new FormContactService($forms, $stack, $mailMan, $em, new NullLogger(), $challenges);
     }
 
     private function makeServiceWithMocks(
@@ -396,7 +516,9 @@ class FormContactServiceTest extends TestCase
         $em = $this->createStub(EntityManagerInterface::class);
         $em->method('persist');
         $em->method('flush');
+        // A stubbed verify() returns null: the challenge counts as solved
+        $challenges = $this->createStub(FormChallengeService::class);
 
-        return new FormContactService($forms, $stack, $mailMan, $em, new NullLogger());
+        return new FormContactService($forms, $stack, $mailMan, $em, new NullLogger(), $challenges);
     }
 }

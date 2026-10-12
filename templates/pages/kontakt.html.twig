@@ -39,6 +39,11 @@
             {% endfor %}
           </div>
 
+          <div class="mb-3 rep">
+            {{ form_label(form.emailrep) }}
+            {{ form_widget(form.emailrep) }}
+          </div>
+
           <div class="mb-3">
             {{ form_label(form.phone, null, { label_attr: { class: 'form-label' } }) }}
             {{ form_widget(form.phone, { attr: { class: (form.phone.vars.errors|length) > 0 ? 'form-control is-invalid' : 'form-control' } }) }}
@@ -47,18 +52,17 @@
             {% endfor %}
           </div>
 
+          <div class="mb-3 rep">
+            {{ form_label(form.website) }}
+            {{ form_widget(form.website) }}
+          </div>
+
           <div class="mb-3">
             {{ form_label(form.message, null, { label_attr: { class: 'form-label' } }) }}
             {{ form_widget(form.message, { attr: { class: (form.message.vars.errors|length) > 0 ? 'form-control is-invalid' : 'form-control' } }) }}
             {% for error in form.message.vars.errors %}
               <div class="invalid-feedback d-block">{{ error.message }}</div>
             {% endfor %}
-          </div>
-
-          {# Honeypots (visually hidden) #}
-          <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
-            {{ form_row(form.website) }}
-            {{ form_row(form.emailrep) }}
           </div>
 
           <div class="mb-3">
