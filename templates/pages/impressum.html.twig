@@ -9,34 +9,55 @@
 
   <div class="card">
     <div class="card-body">
-      <h3 class="h5">Angaben gemäß § 5 DDG</h3>
+      <h3 class="h5" id="anbieter">Angaben gemäß § 5 DDG</h3>
       <p>
-        <strong>Fenster & Türen-Welt</strong><br />
-        Inhaber / Vertretungsberechtigter: [VOR- UND NACHNAME EINTRAGEN, ggf. Rechtsform &amp; Handelsregister]<br />
-        Droysenstr. 5<br />
-        10629 Berlin<br />
-        Deutschland
-      </p>
-      <p>
-        [BITTE PRÜFEN / ERGÄNZEN: Register und Registernummer, Umsatzsteuer-Identifikationsnummer sowie berufs- oder zulassungsbezogene Pflichtangaben, soweit einschlägig.]
+        <strong>{{ company_info.legal_name }}</strong><br />
+        Geschäftsbezeichnung: {{ company_info.trading_name }}<br />
+        Vertreten durch den Geschäftsführer: {{ company_info.managing_director }}<br />
+        {{ company_info.street }}<br />
+        {{ company_info.postal_code }} {{ company_info.city }}<br />
+        {{ company_info.country }}
       </p>
 
       <h3 class="h5 mt-4">Kontakt</h3>
       <p>
-        Website: <a href="https://ft-welt.de/">https://ft-welt.de/</a><br />
+        Internet: <a href="{{ company_info.website }}">{{ company_info.website }}</a><br />
         Telefon: <span class="contact-phone"></span><br />
         E-Mail: <span class="contact-email"></span><br />
         WhatsApp: <span class="contact-whatsapp"></span> (freiwilliger Kontaktweg; siehe <a href="{{ path('app_page', { slug: 'datenschutz' }) }}#whatsapp">Datenschutzhinweise</a>)
       </p>
 
-      <h3 class="h5 mt-4">Verantwortlich nach § 18 Abs. 2 MStV</h3>
+      <h3 class="h5 mt-4" id="register">Handelsregister</h3>
       <p>
-        [VOR- UND NACHNAME EINTRAGEN]<br />
-        Droysenstr. 5<br />
-        10629 Berlin, Deutschland
+        Registergericht: {{ company_info.register_court }}<br />
+        Registernummer: {{ company_info.register_number }}
       </p>
+
+      <h3 class="h5 mt-4" id="umsatzsteuer">Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG</h3>
       <p>
-        [BITTE PRÜFEN / ERGÄNZEN: Verantwortliche natürliche Person bestätigen; die Benennung nach § 18 Abs. 2 MStV ist bei journalistisch-redaktionellen Angeboten erforderlich.]
+        {{ company_info.vat_id }}
+      </p>
+
+      <h3 class="h5 mt-4" id="verantwortlich">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p>
+        {{ company_info.managing_director }}<br />
+        {{ company_info.street }}<br />
+        {{ company_info.postal_code }} {{ company_info.city }}
+      </p>
+
+      <h3 class="h5 mt-4" id="verbraucherstreitbeilegung">Verbraucherstreitbeilegung (§ 36 VSBG)</h3>
+      <p>
+        Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+
+      <h3 class="h5 mt-4" id="agentur">Website-Entwicklung und Agentur</h3>
+      <p>
+        <strong>{{ agency_info.name }}</strong><br />
+        {{ agency_info.street }}<br />
+        {{ agency_info.postal_code }} {{ agency_info.city }}<br />
+        Tel.: <span class="agency-phone"></span><br />
+        E-Mail: <span class="agency-email"></span><br />
+        Internet: <span class="agency-website"></span>
       </p>
 
       <h3 class="h5 mt-4">Haftungsausschluss</h3>

@@ -1,6 +1,24 @@
 twig:
   default_path: '%kernel.project_dir%/templates'
   form_themes: ['bootstrap_5_layout.html.twig']
+  globals:
+    company_info:
+      legal_name: 'FT-Welt UG (haftungsbeschränkt)'
+      trading_name: 'Fenster & Türen-Welt (FT-Welt)'
+      managing_director: 'Bartlomiej Calka'
+      street: 'Droysenstr. 5'
+      postal_code: '10629'
+      city: 'Berlin'
+      country: 'Deutschland'
+      website: 'https://ft-welt.de/'
+      register_court: 'Amtsgericht Charlottenburg'
+      register_number: 'HRB 164032 B'
+      vat_id: 'DE298999285'
+    agency_info:
+      name: 'net-idea'
+      street: 'Meßweg 7'
+      postal_code: '41542'
+      city: 'Dormagen'
 
 when@test:
   twig:

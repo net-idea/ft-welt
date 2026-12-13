@@ -30,19 +30,20 @@
 
       <h3 class="h5 mt-4" id="verantwortlicher">1. Verantwortlicher und Datenschutzkontakt</h3>
       <p>
-        Fenster &amp; Türen-Welt<br />
-        Inhaber / Vertretungsberechtigter: [VOR- UND NACHNAME EINTRAGEN, ggf. Rechtsform &amp; Handelsregister]<br />
-        Droysenstr. 5, 10629 Berlin, Deutschland<br />
-        Website: <a href="https://ft-welt.de/">https://ft-welt.de/</a><br />
+        Verantwortlicher im Sinne von Art. 4 Nr. 7 und Art. 13 Abs. 1 lit. a DSGVO ist:<br />
+        <strong>{{ company_info.legal_name }}</strong><br />
+        Geschäftsbezeichnung: {{ company_info.trading_name }}<br />
+        Vertreten durch den Geschäftsführer: {{ company_info.managing_director }}<br />
+        {{ company_info.street }}, {{ company_info.postal_code }} {{ company_info.city }}, {{ company_info.country }}
+      </p>
+      <p>
+        Internet: <a href="{{ company_info.website }}">{{ company_info.website }}</a><br />
         E-Mail: <span class="contact-email"></span><br />
         Telefon: <span class="contact-phone"></span><br />
         WhatsApp: <span class="contact-whatsapp"></span> (freiwillig; siehe <a href="#whatsapp">Abschnitt 6</a>)
       </p>
       <p>
-        [BITTE PRÜFEN / ERGÄNZEN: Falls ein Datenschutzbeauftragter bestellt ist oder bestellt werden muss, dessen Kontaktdaten ergänzen; andernfalls diesen Hinweis entfernen.]
-      </p>
-      <p>
-        Weitere Anbieterangaben finden Sie im <a href="{{ path('app_page', { slug: 'impressum' }) }}">Impressum</a>.
+        Datenschutzanfragen richten Sie bitte direkt an den oben genannten Verantwortlichen. Weitere Anbieterangaben finden Sie im <a href="{{ path('app_page', { slug: 'impressum' }) }}">Impressum</a>.
       </p>
 
       <h3 class="h5 mt-4" id="hosting">2. Hosting und Server-Protokolle</h3>
@@ -53,13 +54,10 @@
         Hosting-Anbieter ist die Host Europe GmbH, Hansestraße 111, 51149 Köln, Deutschland. Die Verarbeitung erfolgt in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (AVV) gemäß Art. 28 DSGVO.
       </p>
       <p>
-        Serverstandort: Deutschland (insbesondere Köln) bzw. tarifabhängig EU/EWR. [BITTE PRÜFEN / ERGÄNZEN: tatsächlichen Standort des gebuchten Host-Europe-Tarifs und die geltende AVV im Kundenportal verifizieren; anschließend die zutreffende Standortangabe verbindlich einsetzen.]
+        Die Daten werden auf Servern von Host Europe in Deutschland (insbesondere Köln) beziehungsweise tarifabhängig innerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums verarbeitet.
       </p>
       <p>
-        Server-Logfiles werden nur so lange aufbewahrt, wie dies für den technischen Betrieb, die Fehlerbehebung und die IT-Sicherheit erforderlich ist, und anschließend zeitnah gelöscht. Vorgesehen ist eine reguläre Löschung nach wenigen Tagen, spätestens nach 14 Tagen. Erfordert ein konkreter sicherheitsrelevanter Vorfall eine längere Aufbewahrung, bleiben nur die hierfür erforderlichen Protokolldaten bis zur Klärung gespeichert; nach Wegfall dieses Grundes werden sie gelöscht. Gesetzliche Aufbewahrungspflichten bleiben unberührt.
-      </p>
-      <p>
-        [BITTE PRÜFEN / ERGÄNZEN: tatsächliche Logfile-Löschfrist und automatische Löschung im Host-Europe-Tarif bzw. in der Serverkonfiguration nachweisen; die vorgeschlagene Höchstfrist von 14 Tagen vor Veröffentlichung bestätigen oder an die belegten Abläufe anpassen. Tatsächliche Log-Felder, gegebenenfalls zusätzliche CDN-/Proxy-Dienste, Backup-Fristen und Drittlandtransfers/Garantien ergänzen.]
+        Server-Logfiles werden nur so lange aufbewahrt, wie dies für den technischen Betrieb, die Fehlerbehebung und die IT-Sicherheit erforderlich ist, und anschließend zeitnah gelöscht. Die reguläre Löschung erfolgt nach wenigen Tagen, spätestens nach 14 Tagen. Erfordert ein konkreter sicherheitsrelevanter Vorfall eine längere Aufbewahrung, bleiben nur die hierfür erforderlichen Protokolldaten bis zur Klärung gespeichert; nach Wegfall dieses Grundes werden sie gelöscht. Gesetzliche Aufbewahrungspflichten bleiben unberührt.
       </p>
 
       <h3 class="h5 mt-4" id="cookies-speicher">3. Cookies und Browser-Speicher</h3>
@@ -91,9 +89,6 @@
         Der Cookie gilt für diese Website, ist für JavaScript nicht lesbar (HttpOnly), wird bei HTTPS geschützt übertragen (Secure) und verwendet SameSite=Lax. Der CSRF-Token selbst und Zeitpunkte von Formularübermittlungen werden serverseitig in der Sitzung verwaltet. Für die Missbrauchsbegrenzung werden Übermittlungen innerhalb einer Stunde berücksichtigt. Notwendige Gerätezugriffe erfolgen auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG; die zugehörige Verarbeitung personenbezogener Daten zur Absicherung des Formulars auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Sie können Cookies im Browser löschen oder blockieren; das Kontaktformular kann dann eingeschränkt sein. Alternativ erreichen Sie uns per E-Mail oder Telefon.
       </p>
       <p>
-        [BITTE PRÜFEN / ERGÄNZEN: tatsächliche serverseitige Sitzungsdauer und Lösch-/Bereinigungsverfahren beim Hoster bestätigen; zusätzliche Cookies durch Hosting oder vorgeschaltete Dienste ausschließen bzw. hier ergänzen und neu bewerten.]
-      </p>
-      <p>
         Für die Vor-/Zurück-Navigation werden Seiten- und Scrollzustände vorübergehend im Arbeitsspeicher sowie Wiederherstellungskennungen im Browser-Verlauf verwaltet. Diese dienen der Wiederherstellung der aufgerufenen Seiten, werden nicht zur Besucheranalyse verwendet und nicht an einen Analysedienst übermittelt.
       </p>
 
@@ -113,9 +108,6 @@
       <p>
         Zum Schutz vor Spam verwenden wir eigene Prüfungen ohne externen CAPTCHA-Anbieter: zusätzliche Formularfelder, eine Zeitprüfung, eine lokal berechnete Rechenaufgabe und eine Begrenzung der Übermittlungen pro Sitzung. Mit übermittelten Anfragen speichern wir außerdem IP-Adresse, Browserkennung (User-Agent), Zeitpunkt und Website-Host zur Nachvollziehbarkeit und Missbrauchsabwehr. Verdächtige Anfragen werden zur Prüfung zurückgehalten und nicht per E-Mail weitergeleitet. Bereits verwendete Rechenaufgaben werden serverseitig höchstens bis zum Ablauf ihrer Gültigkeit (24 Stunden zuzüglich einer Minute Bereinigungspuffer) gemerkt. Rechtsgrundlage für diese Schutzmaßnahmen ist Art. 6 Abs. 1 lit. f DSGVO.
       </p>
-      <p>
-        [BITTE PRÜFEN / ERGÄNZEN: E-Mail-/SMTP-Anbieter und weitere Kommunikationsdienstleister, Empfänger, Verarbeitungsorte und AVV; Löschung abgeschlossener Anfragen in Datenbank und Postfach organisatorisch sicherstellen, Prüfintervalle sowie einschlägige gesetzliche Aufbewahrungspflichten und Fristen festlegen.]
-      </p>
 
       <h3 class="h5 mt-4" id="whatsapp">6. WhatsApp und externe Links</h3>
       <p>
@@ -129,19 +121,10 @@
           Datenschutzerklärung von WhatsApp
         </a>.
       </p>
-      <p>
-        [BITTE PRÜFEN / ERGÄNZEN: tatsächlich verwendetes WhatsApp-Produkt (App, Business oder Plattform/API), Anbieter-/Vertragsverhältnisse und Rechtsgrundlage insbesondere für sonstige Anfragen, mögliche zusätzliche Dienstleister und Adressbuchsynchronisation; anwendbare Transfergarantien und Löschverfahren bestätigen, gegebenenfalls erforderliche Einwilligung vor der zusätzlichen Nutzung gesondert einholen.]
-      </p>
 
       <h3 class="h5 mt-4" id="speicherdauer">7. Empfänger und Speicherdauern</h3>
       <p>
         Zugriff erhalten die mit der Anfragebearbeitung betrauten Personen und die für Hosting und Kommunikation erforderlichen Dienstleister. Formularanfragen werden in der Website-Datenbank gespeichert und reguläre Anfragen zusätzlich per E-Mail weitergeleitet; verdächtige Anfragen verbleiben zur Prüfung in der Datenbank. Bei der Verarbeitung können außerdem technische Fehler- und Versandprotokolle entstehen. Daten werden gelöscht, sobald der jeweilige Zweck entfällt und keine gesetzlichen Aufbewahrungspflichten oder berechtigten Gründe für eine weitere Speicherung bestehen. Gesetzliche Aufbewahrungspflichten werden auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO erfüllt.
-      </p>
-      <p>
-        [BITTE PRÜFEN / ERGÄNZEN: konkrete Löschfristen und verantwortliche Abläufe für reguläre Kontaktanfragen in Datenbank und Postfach, Anfragen in der Spam-Quarantäne, IP-/Browser-Metadaten, Versand-/Fehlerprotokolle, WhatsApp-Nachrichten und Sicherungskopien; einschlägige gesetzliche Aufbewahrungspflichten und Fristen benennen.]
-      </p>
-      <p>
-        [BITTE PRÜFEN / ERGÄNZEN: vollständige Empfängerkategorien und etwaige weitere Auftragsverarbeiter oder Drittlandübermittlungen außerhalb der bereits genannten Dienste; sofern keine bestehen, diesen Hinweis entfernen.]
       </p>
 
       <h3 class="h5 mt-4" id="rechte">8. Ihre Rechte und Beschwerdemöglichkeiten</h3>

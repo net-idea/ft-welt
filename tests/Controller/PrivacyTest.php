@@ -94,7 +94,7 @@ final class PrivacyTest extends WebTestCase
                 self::assertCount(1, $crawler->filter((string) $link->attr('href')));
             },
         );
-        self::assertSelectorExists('#verantwortlicher + p .contact-email');
+        self::assertSelectorExists('.content .contact-email');
     }
 
     public function testLegalPagesAndFooterKeepContactPlaceholdersWithoutExposingValues(): void
@@ -105,10 +105,22 @@ final class PrivacyTest extends WebTestCase
             $crawler = $client->request('GET', $path);
             self::assertResponseIsSuccessful();
 
+            $content = $crawler->filter('.content')->text();
+            self::assertStringContainsString('Vertreten durch den Geschäftsführer: Bartlomiej Calka', $content);
+            self::assertDoesNotMatchRegularExpression('~\[(?:Inhaber:|BITTE PRÜFEN|VOR- UND NACHNAME|ZU ERGÄNZEN|VOR VERÖFFENTLICHUNG)~u', $content);
+            self::assertStringNotContainsString('Inhaber / Vertretungsberechtigter:', $content);
+            self::assertStringNotContainsString('Datenschutzbeauftragter', $content);
+
+            if ('/impressum' === $path) {
+                $editorialContact = $crawler->filterXPath('//h3[contains(., "§ 18 Abs. 2 MStV")]/following-sibling::p[1]');
+                self::assertStringContainsString('Bartlomiej Calka', $editorialContact->text());
+                self::assertStringContainsString('Droysenstr. 5', $editorialContact->text());
+            }
+
             foreach (['.content', 'footer'] as $selector) {
                 $block = $crawler->filter($selector);
 
-                foreach (['Fenster & Türen-Welt', 'Droysenstr. 5', '10629 Berlin', 'Deutschland'] as $text) {
+                foreach (['FT-Welt UG (haftungsbeschränkt)', 'Fenster & Türen-Welt (FT-Welt)', 'Droysenstr. 5', '10629 Berlin', 'Deutschland'] as $text) {
                     self::assertStringContainsString($text, $block->text());
                 }
 
@@ -124,6 +136,29 @@ final class PrivacyTest extends WebTestCase
                     self::assertStringNotContainsString($value, $block->html(), 'Contact values must only be decoded by JavaScript.');
                 }
             }
+        }
+    }
+
+    public function testImpressumContainsFinalRegistrationDisputeAndAgencyDetails(): void
+    {
+        $client = self::createClient();
+        $crawler = $client->request('GET', '/impressum');
+        self::assertResponseIsSuccessful();
+
+        self::assertSelectorTextContains('#register + p', 'Amtsgericht Charlottenburg');
+        self::assertSelectorTextContains('#register + p', 'HRB 164032 B');
+        self::assertSelectorTextContains('#umsatzsteuer + p', 'DE298999285');
+        self::assertSelectorTextContains('#verbraucherstreitbeilegung + p', 'Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.');
+        self::assertSelectorTextContains('#agentur + p', 'net-idea');
+        self::assertSelectorTextContains('#agentur + p', 'Meßweg 7');
+        self::assertSelectorTextContains('#agentur + p', '41542 Dormagen');
+
+        foreach (['.agency-phone', '.agency-email', '.agency-website'] as $selector) {
+            self::assertSelectorExists('#agentur + p ' . $selector);
+        }
+
+        foreach (['mail@net-i.de', '+4921332255868', '+49 (0)2133 / 22 55 868', 'net-i.de/impressum'] as $value) {
+            self::assertStringNotContainsString($value, $crawler->filter('.content')->html(), 'Agency contact details must be decoded by JavaScript too.');
         }
     }
 

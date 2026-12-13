@@ -107,7 +107,7 @@ return [
     // Imprint (Impressum)
     'impressum' => [
         'title' => 'Impressum – Fenster & Türen-Welt',
-        'description' => 'Impressum von Fenster & Türen-Welt mit allen gesetzlich erforderlichen Angaben gemäß § 5 TMG.',
+        'description' => 'Impressum der FT-Welt UG (haftungsbeschränkt), Fenster & Türen-Welt (FT-Welt), mit den Anbieterangaben gemäß § 5 DDG.',
         'keywords' => 'Impressum, Anbieterkennzeichnung, Rechtliche Angaben',
         'cms' => true,
         'nav' => true,
@@ -118,13 +118,13 @@ return [
         'robots' => 'index,follow',
         'og_image' => '/og/impressum.jpg',
         'og_title' => 'Impressum',
-        'og_subtitle' => 'Angaben gemäß § 5 TMG',
+        'og_subtitle' => 'Angaben gemäß § 5 DDG',
     ],
 
     // Privacy Policy
     'datenschutz' => [
         'title' => 'Datenschutzerklärung – Fenster & Türen-Welt',
-        'description' => 'Datenschutzerklärung von Fenster & Türen-Welt: Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.',
+        'description' => 'Datenschutzerklärung der FT-Welt UG (haftungsbeschränkt): Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.',
         'keywords' => 'Datenschutzerklärung, DSGVO, Datenschutz, personenbezogene Daten',
         'cms' => true,
         'nav' => true,

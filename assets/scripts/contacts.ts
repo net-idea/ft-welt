@@ -84,6 +84,39 @@ function renderContacts(): void {
     phoneElement.replaceWith(a);
   });
 
+  // Agency contacts use separate encoded values; never fall back to the FT-Welt addresses.
+  const agencyEmail = fromCodes([109, 97, 105, 108, 64, 110, 101, 116, 45, 105, 46, 100, 101]);
+  const agencyContacts = [
+    {
+      selector: '.agency-email',
+      href: 'mailto:' + agencyEmail,
+      label: agencyEmail,
+    },
+    {
+      selector: '.agency-phone',
+      href: 'tel:' + fromCodes([43, 52, 57, 50, 49, 51, 51, 50, 50, 53, 53, 56, 54, 56]),
+      label: fromCodes([43, 52, 57, 32, 40, 48, 41, 50, 49, 51, 51, 32, 47, 32, 50, 50, 32, 53, 53, 32, 56, 54, 56]),
+    },
+    {
+      selector: '.agency-website',
+      href: fromCodes([104, 116, 116, 112, 115, 58, 47, 47, 110, 101, 116, 45, 105, 46, 100, 101, 47, 105, 109, 112, 114, 101, 115, 115, 117, 109]),
+      label: fromCodes([110, 101, 116, 45, 105, 46, 100, 101, 47, 105, 109, 112, 114, 101, 115, 115, 117, 109]),
+    },
+  ];
+
+  agencyContacts.forEach(({ selector, href, label }) => {
+    d.querySelectorAll<HTMLElement>(`${selector}:not([data-contact-rendered])`).forEach((element) => {
+      const anchor = d.createElement('a');
+      anchor.href = href;
+      anchor.textContent = label;
+      anchor.className = element.className;
+      anchor.rel = 'nofollow noopener noreferrer';
+      anchor.dataset.contactRendered = 'true';
+      anchor.dataset.turbo = 'false';
+      element.replaceWith(anchor);
+    });
+  });
+
   // WhatsApp links (supports multiple) - single known icon path
   const whatsappElements = Array.from(d.querySelectorAll<HTMLElement>('.contact-whatsapp:not([data-contact-rendered])'));
   const whatsappElementById = d.getElementById('contact-whatsapp');

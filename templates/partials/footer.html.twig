@@ -16,10 +16,11 @@
       <div class="col-md-4 mb-3">
         <h4>Anschrift</h4>
         <address>
-          {{ company }}<br />
-          Droysenstr. 5<br />
-          10629 Berlin<br />
-          <em>Deutschland</em>
+          {{ company_info.legal_name }}<br />
+          {{ company_info.trading_name }}<br />
+          {{ company_info.street }}<br />
+          {{ company_info.postal_code }} {{ company_info.city }}<br />
+          <em>{{ company_info.country }}</em>
         </address>
       </div>
       <div class="col-md-4 mb-3">
@@ -43,7 +44,7 @@
             <a href="#header">zum Seiten-Anfang</a>
           </p>
           <p class="mb-0">
-            &copy; 2016–{{ 'now'|date('Y') }} by <a href="https://ft-welt.de" target="_blank">Fenster & Türen-Welt</a>
+            &copy; 2016–{{ 'now'|date('Y') }} by <a href="{{ company_info.website }}">{{ company_info.trading_name }}</a>
           </p>
         </div>
       </div>
