@@ -16,7 +16,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
     {
         $this->persistSubmission('Kundin', 'kundin@example.com', 'Eine ganz normale Anfrage.');
 
-        $tester = $this->runCommand();
+        $tester = $this->runContactCommand();
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
         $this->assertStringContainsString('The quarantine is empty.', $tester->getDisplay());
@@ -28,7 +28,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
         $this->persistSubmission('Bot One', 'bot1@example.com', 'Buy cheap links now', ['honeypot', 'pow_missing']);
         $this->persistSubmission('Bot Two', 'bot2@example.com', 'More cheap links', ['too_fast']);
 
-        $display = $this->runCommand()->getDisplay();
+        $display = $this->runContactCommand()->getDisplay();
 
         $this->assertStringContainsString('bot1@example.com', $display);
         $this->assertStringContainsString('honeypot,pow_missing', $display);
@@ -46,7 +46,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
         $this->persistSubmission('Bot One', 'bot1@example.com', 'Buy cheap links now', ['honeypot']);
         $this->persistSubmission('Bot Two', 'bot2@example.com', 'More cheap links', ['too_fast']);
 
-        $display = $this->runCommand(['--limit' => 1])->getDisplay();
+        $display = $this->runContactCommand(['--limit' => 1])->getDisplay();
 
         $this->assertStringContainsString('bot2@example.com', $display);
         $this->assertStringNotContainsString('bot1@example.com', $display);
@@ -57,7 +57,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
     {
         $this->persistSubmission('Bot', 'bot@example.com', str_repeat('spam ', 40) . 'THE-END', ['honeypot']);
 
-        $display = $this->runCommand()->getDisplay();
+        $display = $this->runContactCommand()->getDisplay();
 
         $this->assertStringContainsString('spam spam spam', $display);
         $this->assertStringNotContainsString('THE-END', $display);
@@ -68,7 +68,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
         $message = str_repeat('spam ', 40) . "THE-END\nsecond line";
         $id = $this->persistSubmission('Bot', 'bot@example.com', $message, ['honeypot']);
 
-        $tester = $this->runCommand(['id' => (string) $id]);
+        $tester = $this->runContactCommand(['id' => (string) $id]);
         $display = $tester->getDisplay();
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
@@ -82,7 +82,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
     {
         $id = $this->persistSubmission('Kundin', 'kundin@example.com', 'Eine ganz normale Anfrage.');
 
-        $tester = $this->runCommand(['id' => (string) $id]);
+        $tester = $this->runContactCommand(['id' => (string) $id]);
 
         $this->assertSame(Command::FAILURE, $tester->getStatusCode());
         $this->assertStringContainsString(sprintf('no quarantined submission with ID %d', $id), $tester->getDisplay());
@@ -93,7 +93,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
     {
         $id = $this->persistSubmission('Bot', 'bot@example.com', "evil \e[2J<error>tag</error> text", ['honeypot']);
 
-        $display = $this->runCommand(['id' => (string) $id])->getDisplay();
+        $display = $this->runContactCommand(['id' => (string) $id])->getDisplay();
 
         $this->assertStringNotContainsString("\e", $display);
         $this->assertStringContainsString('evil [2J<error>tag</error> text', $display);
@@ -102,7 +102,7 @@ class ContactQuarantineCommandTest extends DatabaseTestCase
     /**
      * @param array<string, string|int> $input
      */
-    private function runCommand(array $input = []): CommandTester
+    private function runContactCommand(array $input = []): CommandTester
     {
         return $this->runConsoleCommand('app:contact:quarantine', $input);
     }

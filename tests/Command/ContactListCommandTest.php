@@ -16,7 +16,7 @@ class ContactListCommandTest extends DatabaseTestCase
     {
         $this->persistSubmission('Bot', 'bot@example.com', 'Buy cheap links now', ['honeypot']);
 
-        $tester = $this->runCommand();
+        $tester = $this->runContactCommand();
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
         $this->assertStringContainsString('There are no contact requests yet.', $tester->getDisplay());
@@ -28,7 +28,7 @@ class ContactListCommandTest extends DatabaseTestCase
         $this->persistSubmission('Bot', 'bot@example.com', 'Buy cheap links now', ['honeypot']);
         $this->persistSubmission('Zweiter Kunde', 'zweiter@example.com', 'Anfrage zu Haustüren.');
 
-        $display = $this->runCommand()->getDisplay();
+        $display = $this->runContactCommand()->getDisplay();
 
         $this->assertStringContainsString('erste@example.com', $display);
         $this->assertStringContainsString('Anfrage zu Fenstern.', $display);
@@ -46,7 +46,7 @@ class ContactListCommandTest extends DatabaseTestCase
         $this->persistSubmission('Erste Kundin', 'erste@example.com', 'Anfrage zu Fenstern.');
         $this->persistSubmission('Zweiter Kunde', 'zweiter@example.com', 'Anfrage zu Haustüren.');
 
-        $display = $this->runCommand(['--limit' => 1])->getDisplay();
+        $display = $this->runContactCommand(['--limit' => 1])->getDisplay();
 
         $this->assertStringContainsString('zweiter@example.com', $display);
         $this->assertStringNotContainsString('erste@example.com', $display);
@@ -58,7 +58,7 @@ class ContactListCommandTest extends DatabaseTestCase
         $message = str_repeat('Fenster ', 30) . "ENDE\nzweite Zeile";
         $id = $this->persistSubmission('Kundin', 'kundin@example.com', $message);
 
-        $tester = $this->runCommand(['id' => (string) $id]);
+        $tester = $this->runContactCommand(['id' => (string) $id]);
         $display = $tester->getDisplay();
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
@@ -73,7 +73,7 @@ class ContactListCommandTest extends DatabaseTestCase
     {
         $id = $this->persistSubmission('Bot', 'bot@example.com', 'Buy cheap links now', ['honeypot']);
 
-        $tester = $this->runCommand(['id' => (string) $id]);
+        $tester = $this->runContactCommand(['id' => (string) $id]);
 
         $this->assertSame(Command::FAILURE, $tester->getStatusCode());
         $this->assertStringContainsString(sprintf('no contact request with ID %d', $id), $tester->getDisplay());
@@ -83,7 +83,7 @@ class ContactListCommandTest extends DatabaseTestCase
     /**
      * @param array<string, string|int> $input
      */
-    private function runCommand(array $input = []): CommandTester
+    private function runContactCommand(array $input = []): CommandTester
     {
         return $this->runConsoleCommand('app:contact:list', $input);
     }

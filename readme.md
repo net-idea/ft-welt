@@ -6,8 +6,8 @@
 
 A lean Symfony application with file-based pages, a spam-hardened contact form and a TypeScript/Sass frontend.
 
-[![PHP](https://img.shields.io/badge/PHP-%E2%89%A5%208.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![Symfony](https://img.shields.io/badge/Symfony-8.0-000000?logo=symfony&logoColor=white)](https://symfony.com/)
+[![PHP](https://img.shields.io/badge/PHP-%E2%89%A5%208.4.1-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Symfony](https://img.shields.io/badge/Symfony-8.1-000000?logo=symfony&logoColor=white)](https://symfony.com/)
 [![Doctrine ORM](https://img.shields.io/badge/Doctrine%20ORM-3-FC6A31)](https://www.doctrine-project.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
@@ -38,7 +38,7 @@ A lean Symfony application with file-based pages, a spam-hardened contact form a
 
 | Layer    | Technology                                                                          |
 | -------- | ----------------------------------------------------------------------------------- |
-| Backend  | PHP ≥ 8.4, Symfony 8.0, Twig 3, Symfony Mailer, Symfony Lock                        |
+| Backend  | PHP ≥ 8.4.1, Symfony 8.1, Twig 3, Symfony Mailer, Symfony Lock                        |
 | Data     | Doctrine ORM 3, DBAL 4, Doctrine Migrations — SQLite locally, MariaDB in production |
 | Frontend | TypeScript 5, Sass, Bootstrap 5.3, Font Awesome 7, Stimulus 3, Turbo 8              |
 | Build    | Webpack Encore 5, Yarn (classic lockfile)                                           |
@@ -48,7 +48,7 @@ A lean Symfony application with file-based pages, a spam-hardened contact form a
 
 ### Prerequisites
 
-- PHP 8.4 or newer with `ctype`, `iconv` and `pdo_sqlite` (or `pdo_mysql`)
+- PHP 8.4.1 or newer with `ctype`, `iconv` and `pdo_sqlite` (or `pdo_mysql`)
 - [Composer](https://getcomposer.org/) 2
 - Node.js 20 or newer and Yarn 1 (the lockfile is in the classic format)
 - Optional: Docker with Compose v2 for MariaDB, Mailpit and the database tools
@@ -425,7 +425,7 @@ node_modules/.bin/prettier --config .prettierrc.json --check templates/base.html
 git diff --check
 ```
 
-Zusätzlich wurden die Produktions-CSS-URLs und Skript-Bundles auf Fremdressourcen und Storage-Zugriffe kontrolliert. Das ersetzt keine abschließende Browser-Netzwerkprüfung des tatsächlich veröffentlichten Systems. Der lokale Standard-HTTP-Start mit PHP 8.6 stößt bereits vor diesen Änderungen auf eine Symfony-Session-Warnung (`StrictSessionHandler` / fehlendes zukünftiges `create_sid()`); Bibliotheksdateien wurden deshalb nicht verändert. Funktionstests mit Symfonys Test-Storage sowie die Produktions-Twig-/YAML-Prüfung funktionieren.
+Zusätzlich wurden die Produktions-CSS-URLs und Skript-Bundles auf Fremdressourcen und Storage-Zugriffe kontrolliert. Das ersetzt keine abschließende Browser-Netzwerkprüfung des tatsächlich veröffentlichten Systems. Der frühere PHP-8.6-Abbruch beim Standard-HTTP-Start bzw. `composer install` (`StrictSessionHandler` / fehlendes `create_sid()`) wird durch die Aktualisierung auf Symfony 8.1.14 und Flex 2.12 behoben. Die Dependencies werden regulär über Composer aktualisiert; keine manuell geänderten Vendor-Dateien und keine unterdrückten Warnungen sind erforderlich. Symfony UX bleibt auf der kompatiblen 2.x-Reihe; Symfony AssetMapper 8.2 würde ein zusätzliches UX-3-Upgrade erfordern. Die privaten Command-Testhelfer heißen `runContactCommand`, um nicht mit Symfonys neuer statischer Testmethode `runCommand` zu kollidieren.
 
 Wenn später Analyse, Marketing, externe Medien oder sonstige nicht notwendige Dienste hinzukommen, müssen sie zunächst vollständig deaktiviert bleiben. Vor **jeder** Initialisierung ist eine aktive, zweckbezogene Einwilligung nötig, einschließlich externer Script-/Iframe-/Pixel-Anfragen und etwaiger cookieloser Pings. Dann benötigt die Seite einen barrierearmen Consent-Layer mit gleichwertigen Erstebenen-Aktionen „Alle akzeptieren“, „Nur notwendige / Ablehnen“ und „Einstellungen“, standardmäßig `false` gesetzten optionalen Kategorien, versionierter Entscheidung mit Zeitstempel und dauerhaftem Footer-Link „Cookie-Einstellungen ändern“. Widerruf muss weitere Initialisierung/Übertragung stoppen und dienstbezogene Speicherzugriffe berücksichtigen. Neue Dienstleister und Fristen sind vorab in der Datenschutzerklärung zu ergänzen.
 
