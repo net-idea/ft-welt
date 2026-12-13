@@ -35,6 +35,9 @@ composer.phar
 !/public/build/.gitignore
 npm-debug.log
 yarn-error.log
+# Local Yarn Modern state/config; this project is pinned to Yarn Classic.
+/.yarn/
+/.yarnrc.yml
 ###< symfony/webpack-encore-bundle ###
 
 ###> phpunit/phpunit ###

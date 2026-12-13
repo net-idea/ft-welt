@@ -217,7 +217,7 @@ main() {
   print_header "Node/Yarn Quality Checks"
 
   # 5. Install Yarn dependencies
-  if ! run_command "Install Yarn dependencies" yarn install --immutable; then
+  if ! run_command "Install Yarn dependencies" yarn install --frozen-lockfile; then
     ((failed_checks++))
     handle_error
   fi

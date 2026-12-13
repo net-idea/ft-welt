@@ -56,7 +56,7 @@ CURRENT_STEP="node dependency install"
 
 if command -v yarn >/dev/null 2>&1; then
   echo "[2/5] Installing Node.js dependencies (yarn)..."
-  yarn install --immutable 2>/dev/null || yarn install --frozen-lockfile 2>/dev/null || yarn install
+  yarn install --frozen-lockfile
   echo "✓ Node.js dependencies installed"
 elif command -v npm >/dev/null 2>&1; then
   echo "[2/5] Installing Node.js dependencies (npm)..."

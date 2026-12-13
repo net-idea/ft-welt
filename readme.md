@@ -41,7 +41,7 @@ A lean Symfony application with file-based pages, a spam-hardened contact form a
 | Backend  | PHP ≥ 8.4.1, Symfony 8.1, Twig 3, Symfony Mailer, Symfony Lock                      |
 | Data     | Doctrine ORM 3, DBAL 4, Doctrine Migrations — SQLite locally, MariaDB in production |
 | Frontend | TypeScript 5, Sass, Bootstrap 5.3, Font Awesome 7, Stimulus 3, Turbo 8              |
-| Build    | Webpack Encore 5, Yarn (classic lockfile)                                           |
+| Build    | Webpack Encore 5, Yarn Classic 1.22.22 (pinned)                                     |
 | Quality  | PHPUnit 12, PHPStan 2 (level 4), PHP-CS-Fixer, ESLint, Stylelint, Prettier          |
 
 ## 🚀 Quick start
@@ -50,7 +50,7 @@ A lean Symfony application with file-based pages, a spam-hardened contact form a
 
 - PHP 8.4.1 or newer with `ctype`, `iconv` and `pdo_sqlite` (or `pdo_mysql`)
 - [Composer](https://getcomposer.org/) 2
-- Node.js 20 or newer and Yarn 1 (the lockfile is in the classic format)
+- Node.js 20 or newer and Yarn Classic 1.22.22 (pinned via `packageManager` in `package.json`)
 - Optional: Docker with Compose v2 for MariaDB, Mailpit and the database tools
 
 ### Install and run
@@ -61,7 +61,7 @@ cd ft-welt
 
 cp .env.dist .env          # then set APP_SECRET and the mail settings
 composer install
-yarn install
+yarn install --frozen-lockfile
 yarn dev                   # build assets once (use `yarn watch` while developing)
 
 php bin/console doctrine:migrations:migrate
@@ -216,7 +216,7 @@ Migrations use Doctrine's schema API instead of raw SQL, so the same file runs o
 Production runs on a Plesk server. A push to `main` reaches the server through Plesk's Git integration and a GitHub webhook, which then runs [`deploy.sh`](deploy.sh):
 
 1. `composer install --no-dev --optimize-autoloader`
-2. `yarn install`
+2. `yarn install --frozen-lockfile`
 3. `yarn build` (production assets)
 4. `doctrine:migrations:migrate` (skipped when no migration exists)
 5. `cache:clear` and `cache:warmup` for `prod`
@@ -309,11 +309,14 @@ The compiled assets in `public/build/` are missing. Run `yarn dev` (or `yarn bui
 <details>
 <summary><b><code>yarn</code> complains that the package is not in the lockfile</b></summary>
 
-`yarn.lock` is in the Yarn 1 format. Newer Yarn versions (2+, for example through Corepack) reject it. Use Yarn 1, or call Encore directly:
+This repository uses Yarn Classic 1.22.22, pinned in `package.json`, with the committed version-1 `yarn.lock`. Use that declared version through Corepack when available, or run it explicitly without a global Yarn installation:
 
 ```bash
-npx encore production --config webpack.config.cjs
+npx --yes yarn@1.22.22 install --frozen-lockfile
+npx --yes yarn@1.22.22 run build
 ```
+
+Local Yarn Modern configuration/state (`.yarnrc.yml` and `.yarn/`, including `install-state.gz`) is ignored and is not required for this Classic setup. Do not commit an accidental conversion of `yarn.lock` to the modern format. CI and deployment use `--frozen-lockfile` so dependency installation cannot silently change the committed lockfile.
 
 </details>
 
