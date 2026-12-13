@@ -21,11 +21,14 @@
       </div>
       <div class="col-md-4 mb-3">
         <h4>Weiterführend</h4>
-        <ul>
-          <li><a href="{{ path('app_contact') }}">Kontakt</a></li>
-          <li><a href="{{ path('app_page', {'slug':'impressum'}) }}">Impressum</a></li>
-          <li><a href="{{ path('app_page', {'slug':'datenschutz'}) }}">Datenschutzerklärung</a></li>
-        </ul>
+        <nav aria-label="Kontakt und rechtliche Informationen">
+          <ul>
+            <li><a href="{{ path('app_contact') }}">Kontakt</a></li>
+            <li><a href="{{ path('app_page', { slug: 'impressum' }) }}">Impressum</a></li>
+            <li><a href="{{ path('app_page', { slug: 'datenschutz' }) }}">Datenschutzerklärung</a></li>
+            <li><a href="{{ path('app_page', { slug: 'datenschutz' }) }}#cookies-speicher">Cookies &amp; Browser-Speicher</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
   </div>

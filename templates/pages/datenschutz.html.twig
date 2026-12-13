@@ -9,35 +9,149 @@
 
   <div class="card">
     <div class="card-body">
-      <h3 class="h5">1. Datenschutz auf einen Blick</h3>
-      <h4 class="h6">Allgemeine Hinweise</h4>
       <p>
-        Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie unsere Website besuchen.
+        Stand: <time datetime="2026-12-13">13. Dezember 2026</time>
+      </p>
+      <p>
+        Diese Hinweise erläutern, wie wir personenbezogene Daten beim Besuch unserer Website und bei der Kontaktaufnahme verarbeiten. Wir verwenden keine Analyse- oder Marketingdienste und keine extern eingebetteten Karten, Videos oder Social-Media-Widgets.
+      </p>
+      <nav aria-label="Inhalt der Datenschutzerklärung">
+        <ul>
+          <li><a href="#verantwortlicher">Verantwortlicher und Datenschutzkontakt</a></li>
+          <li><a href="#hosting">Hosting und Server-Protokolle</a></li>
+          <li><a href="#cookies-speicher">Cookies und Browser-Speicher</a></li>
+          <li><a href="#lokale-assets">Schriften, Icons und Medien</a></li>
+          <li><a href="#kontakt">Kontaktformular, E-Mail und Telefon</a></li>
+          <li><a href="#whatsapp">WhatsApp und externe Links</a></li>
+          <li><a href="#speicherdauer">Empfänger und Speicherdauern</a></li>
+          <li><a href="#rechte">Ihre Rechte und Beschwerdemöglichkeiten</a></li>
+        </ul>
+      </nav>
+
+      <h3 class="h5 mt-4" id="verantwortlicher">1. Verantwortlicher und Datenschutzkontakt</h3>
+      <p>
+        Fenster &amp; Türen-Welt<br />
+        Droysenstr. 5, 10629 Berlin, Deutschland<br />
+        E-Mail: <a href="mailto:post@ft-welt.de">post@ft-welt.de</a>
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: vollständiger Name bzw. Firma des Verantwortlichen, Rechtsform und Vertretung; Anschrift und Datenschutz-Kontaktadresse bestätigen und mit dem Impressum abgleichen.]
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: Falls ein Datenschutzbeauftragter bestellt ist oder bestellt werden muss, dessen Kontaktdaten ergänzen; andernfalls diesen Hinweis entfernen.]
+      </p>
+      <p>
+        Weitere Anbieterangaben finden Sie im <a href="{{ path('app_page', { slug: 'impressum' }) }}">Impressum</a>.
       </p>
 
-      <h3 class="h5 mt-4">2. Datenerfassung auf unserer Website</h3>
-      <h4 class="h6">Wer ist verantwortlich für die Datenerfassung auf dieser Website?</h4>
+      <h3 class="h5 mt-4" id="hosting">2. Hosting und Server-Protokolle</h3>
       <p>
-        Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.
+        Beim Abruf der Website erhält der bereitstellende Server insbesondere Ihre IP-Adresse und die für die Übertragung erforderlichen Verbindungsdaten. Server-Protokolle können außerdem Datum und Uhrzeit, aufgerufene Adresse, HTTP-Status, übertragene Datenmenge, Browser-/Betriebssystemangaben und die zuvor besuchte Seite (Referrer, soweit übermittelt) enthalten. Dies dient der Bereitstellung, Stabilität, Fehleranalyse und Abwehr von Missbrauch. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ein sicherer Websitebetrieb.
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: Hosting-Anbieter mit Name, Anschrift und Serverstandorten; tatsächliche Log-Daten, etwaige CDN-/Proxy-/Sicherheitsdienste und Auftragsverarbeitungsvertrag nach Art. 28 DSGVO bestätigen.]
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: konkrete Speicherdauer und Löschverfahren für Zugriffs-, Fehler- und Sicherheitsprotokolle sowie Hosting-Backups; etwaige Drittlandübermittlungen und deren Rechtsgrundlage/Garantien.]
       </p>
 
-      <h3 class="h6">Wie erfassen wir Ihre Daten?</h3>
+      <h3 class="h5 mt-4" id="cookies-speicher">3. Cookies und Browser-Speicher</h3>
       <p>
-        Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z.B. um Daten handeln, die Sie in ein Kontaktformular eingeben.
+        Wir setzen ausschließlich technisch notwendige Funktionen für die Seitennavigation und zur sicheren Nutzung des Kontaktformulars ein. Es gibt keine optionalen Analyse-, Werbe- oder Profiling-Cookies und keine Speicherung in LocalStorage oder SessionStorage. Deshalb wird kein Einwilligungsbanner angezeigt und keine Cookie-Einwilligungsentscheidung gespeichert.
+      </p>
+      <div class="table-responsive" role="region" aria-label="Cookie-Übersicht" tabindex="0">
+        <table class="table">
+          <caption>
+            Technisch notwendiger Cookie dieser Website
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Name / Anbieter</th>
+              <th scope="col">Zweck und Inhalt</th>
+              <th scope="col">Dauer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PHPSESSID / diese Website</th>
+              <td>Zufällige Sitzungskennung für CSRF-Schutz und Begrenzung missbräuchlicher Formularübermittlungen. Wird bei Nutzung des Kontaktformulars benötigt; keine Analyse oder Werbung.</td>
+              <td>Sitzungs-Cookie ohne festes Ablaufdatum; grundsätzlich bis zum Ende der Browsersitzung. Eine Sitzungswiederherstellung des Browsers kann Cookies länger erhalten.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Der Cookie gilt für diese Website, ist für JavaScript nicht lesbar (HttpOnly), wird bei HTTPS geschützt übertragen (Secure) und verwendet SameSite=Lax. Der CSRF-Token selbst und Zeitpunkte von Formularübermittlungen werden serverseitig in der Sitzung verwaltet. Für die Missbrauchsbegrenzung werden Übermittlungen innerhalb einer Stunde berücksichtigt. Notwendige Gerätezugriffe erfolgen auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG; die zugehörige Verarbeitung personenbezogener Daten zur Absicherung des Formulars auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Sie können Cookies im Browser löschen oder blockieren; das Kontaktformular kann dann eingeschränkt sein. Alternativ erreichen Sie uns per E-Mail oder Telefon.
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: tatsächliche serverseitige Sitzungsdauer und Lösch-/Bereinigungsverfahren beim Hoster bestätigen; zusätzliche Cookies durch Hosting oder vorgeschaltete Dienste ausschließen bzw. hier ergänzen und neu bewerten.]
+      </p>
+      <p>
+        Für die Vor-/Zurück-Navigation werden Seiten- und Scrollzustände vorübergehend im Arbeitsspeicher sowie Wiederherstellungskennungen im Browser-Verlauf verwaltet. Diese dienen der Wiederherstellung der aufgerufenen Seiten, werden nicht zur Besucheranalyse verwendet und nicht an einen Analysedienst übermittelt.
       </p>
 
-      <h4 class="h5 mt-4">3. Kontaktformular</h4>
+      <h3 class="h5 mt-4" id="lokale-assets">4. Schriften, Icons und Medien</h3>
       <p>
-        Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.
+        Schriftarten (Futura und Font Awesome), Icons, Bilder, Stylesheets und Skripte werden vom Server dieser Website bereitgestellt. Beim Laden dieser Inhalte wird keine Verbindung zu Google Fonts oder einem externen Asset-CDN hergestellt. Es werden keine externen Karten, Video-Player oder Tracking-Pixel automatisch geladen. Technisch notwendige Zwischenspeicherung dieser Dateien kann durch den normalen Browser-Cache erfolgen.
       </p>
 
-      <h4 class="h5 mt-4">4. Ihre Rechte</h4>
+      <h3 class="h5 mt-4" id="kontakt">5. Kontaktformular, E-Mail und Telefon</h3>
       <p>
-        Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung.
+        Wenn Sie uns kontaktieren, verarbeiten wir Ihre Nachricht und die angegebenen Kontaktdaten zur Bearbeitung Ihrer Anfrage und für Rückfragen. Im Formular sind Name, E-Mail-Adresse und Nachricht erforderlich; eine Telefonnummer ist freiwillig. Ohne die erforderlichen Angaben kann die Anfrage über das Formular nicht bearbeitet werden. Auf Wunsch senden wir eine Kopie an Ihre angegebene E-Mail-Adresse. Eine Nutzung für Werbung erfolgt nicht.
+      </p>
+      <p>
+        Das Formular fordert Ihre Einwilligung in die Verarbeitung zur Kontaktaufnahme an (Art. 6 Abs. 1 lit. a DSGVO). Soweit die Bearbeitung zur Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage oder zur Vertragserfüllung erforderlich ist, gilt Art. 6 Abs. 1 lit. b DSGVO. Sonstige Anfragen per E-Mail oder Telefon bearbeiten wir aufgrund unseres berechtigten Interesses an der Beantwortung nach Art. 6 Abs. 1 lit. f DSGVO. Eine Einwilligung können Sie jederzeit über die oben genannten Kontaktdaten mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bisherigen Verarbeitung bleibt unberührt; gesetzliche Aufbewahrungspflichten und eigenständige Rechtsgrundlagen bleiben bestehen.
+      </p>
+      <p>
+        Zum Schutz vor Spam verwenden wir eigene Prüfungen ohne externen CAPTCHA-Anbieter: zusätzliche Formularfelder, eine Zeitprüfung, eine lokal berechnete Rechenaufgabe und eine Begrenzung der Übermittlungen pro Sitzung. Mit übermittelten Anfragen speichern wir außerdem IP-Adresse, Browserkennung (User-Agent), Zeitpunkt und Website-Host zur Nachvollziehbarkeit und Missbrauchsabwehr. Verdächtige Anfragen werden zur Prüfung zurückgehalten und nicht per E-Mail weitergeleitet. Bereits verwendete Rechenaufgaben werden serverseitig höchstens bis zum Ablauf ihrer Gültigkeit (24 Stunden zuzüglich einer Minute Bereinigungspuffer) gemerkt. Rechtsgrundlage für diese Schutzmaßnahmen ist Art. 6 Abs. 1 lit. f DSGVO.
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: E-Mail-/SMTP-Anbieter, gegebenenfalls weitere Kommunikationsdienstleister, Empfänger, Verarbeitungsorte und AVV; Rechtsgrundlagen der Kontaktbearbeitung für die tatsächlichen Abläufe bestätigen.]
       </p>
 
-      <p class="mt-4">
-        <small>Stand: {{ 'now'|date('d.m.Y') }}</small>
+      <h3 class="h5 mt-4" id="whatsapp">6. WhatsApp und externe Links</h3>
+      <p>
+        Unsere WhatsApp-Schaltflächen sind einfache Links zu wa.me; das WhatsApp-Symbol wird lokal geladen. Beim bloßen Besuch der Website wird kein WhatsApp-Widget oder Meta-Skript geladen. Erst wenn Sie den Link öffnen, wird eine Verbindung zum externen Dienst hergestellt. Dabei erhält dieser insbesondere Ihre IP-Adresse und technische Verbindungsdaten. Wenn Sie eine Nachricht senden, verarbeiten wir Ihre Telefonnummer, gegebenenfalls Profilangaben und Nachrichten zur Beantwortung. WhatsApp ist freiwillig; Sie können uns ebenso per E-Mail, Telefon oder Kontaktformular erreichen.
+      </p>
+      <p>
+        Für Nutzer im Europäischen Wirtschaftsraum wird WhatsApp von WhatsApp Ireland Limited angeboten. Der Dienst verarbeitet Daten auch für eigene Zwecke; Übermittlungen außerhalb des EWR, insbesondere in die USA, sind möglich. Einzelheiten erläutert die <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noopener noreferrer" data-turbo="false">Datenschutzerklärung von WhatsApp</a>. Das Öffnen eines externen Links ist keine pauschale Einwilligung in sämtliche Datenverarbeitungen dieses Dienstes.
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: tatsächlich verwendetes WhatsApp-Produkt (App, Business oder Plattform/API), Telefonnummer, Anbieter-/Vertragsverhältnisse, Rechtsgrundlage, Empfänger, mögliche Adressbuchsynchronisation, Drittlandtransfers und Garantien sowie Löschfristen; falls WhatsApp nicht datenschutzgerecht betrieben werden kann, Kontaktweg entfernen.]
+      </p>
+
+      <h3 class="h5 mt-4" id="speicherdauer">7. Empfänger und Speicherdauern</h3>
+      <p>
+        Zugriff erhalten die mit der Anfragebearbeitung betrauten Personen und die für Hosting und Kommunikation erforderlichen Dienstleister. Formularanfragen werden in der Website-Datenbank gespeichert und reguläre Anfragen zusätzlich per E-Mail weitergeleitet; verdächtige Anfragen verbleiben zur Prüfung in der Datenbank. Bei der Verarbeitung können außerdem technische Fehler- und Versandprotokolle entstehen. Daten werden gelöscht, sobald der jeweilige Zweck entfällt und keine gesetzlichen Aufbewahrungspflichten oder berechtigten Gründe für eine weitere Speicherung bestehen. Gesetzliche Aufbewahrungspflichten werden auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO erfüllt.
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: konkrete Löschfristen und verantwortliche Abläufe für reguläre Kontaktanfragen in Datenbank und Postfach, Anfragen in der Spam-Quarantäne, IP-/Browser-Metadaten, Versand-/Fehlerprotokolle, WhatsApp-Nachrichten und Sicherungskopien; einschlägige gesetzliche Aufbewahrungspflichten und Fristen benennen.]
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: vollständige Empfängerkategorien und etwaige weitere Auftragsverarbeiter oder Drittlandübermittlungen außerhalb der bereits genannten Dienste; sofern keine bestehen, diesen Hinweis entfernen.]
+      </p>
+
+      <h3 class="h5 mt-4" id="rechte">8. Ihre Rechte und Beschwerdemöglichkeiten</h3>
+      <p>
+        Unter den jeweiligen gesetzlichen Voraussetzungen haben Sie folgende Rechte:
+      </p>
+      <ul>
+        <li>Auskunft über Ihre personenbezogenen Daten (Art. 15 DSGVO).</li>
+        <li>Berichtigung unrichtiger und Ergänzung unvollständiger Daten (Art. 16 DSGVO).</li>
+        <li>Löschung Ihrer Daten (Art. 17 DSGVO).</li>
+        <li>Einschränkung der Verarbeitung (Art. 18 DSGVO).</li>
+        <li>Information über Empfänger im Zusammenhang mit Berichtigung, Löschung oder Einschränkung (Art. 19 DSGVO).</li>
+        <li>Datenübertragbarkeit bei automatisierter Verarbeitung auf Grundlage einer Einwilligung oder eines Vertrags (Art. 20 DSGVO).</li>
+        <li>Widerspruch aus Gründen Ihrer besonderen Situation gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. e oder f DSGVO (Art. 21 DSGVO); gegen Direktwerbung jederzeit.</li>
+      </ul>
+      <p>
+        Zur Ausübung Ihrer Rechte oder zum Widerruf einer Einwilligung nach Art. 7 Abs. 3 DSGVO wenden Sie sich an den oben genannten Datenschutzkontakt. Außerdem können Sie sich nach Art. 77 DSGVO bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem gewöhnlichen Aufenthaltsort, Ihrem Arbeitsplatz oder dem Ort des vermuteten Verstoßes.
+      </p>
+      <p>
+        [BITTE PRÜFEN / ERGÄNZEN: zuständige Datenschutzaufsichtsbehörde mit Name, Anschrift und Kontakt-/Beschwerdeweg bestätigen; bei Sitz in Berlin die Berliner Beauftragte für Datenschutz und Informationsfreiheit prüfen.]
+      </p>
+      <p>
+        Eine automatisierte Entscheidung mit rechtlicher oder ähnlich erheblicher Wirkung im Sinne von Art. 22 DSGVO sowie Profiling finden auf dieser Website nicht statt. Die Spam-Prüfung dient ausschließlich der technischen Absicherung und hält verdächtige Anfragen für eine Prüfung zurück.
       </p>
     </div>
   </div>

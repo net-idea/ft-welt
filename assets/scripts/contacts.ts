@@ -96,7 +96,8 @@
       const whatsappAnchor: HTMLAnchorElement = d.createElement('a');
       whatsappAnchor.href = 'https://wa.me/' + whatsappNumber;
       whatsappAnchor.target = '_blank';
-      whatsappAnchor.rel = 'nofollow noopener';
+      // External navigation only: no widget, SDK, preconnect or referrer transmission.
+      whatsappAnchor.rel = 'nofollow noopener noreferrer';
 
       // Display as inline-flex so the icon and text are vertically centered
       whatsappAnchor.style.display = 'inline-flex';

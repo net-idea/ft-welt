@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Controller;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Bridge\Twig\AppVariable;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Crawler;
+
+final class PrivacyTest extends WebTestCase
+{
+    /** @return iterable<string, array{string}> */
+    public static function pages(): iterable
+    {
+        foreach (['/', '/fenster', '/tueren', '/planung-montage', '/kontakt', '/impressum', '/datenschutz', '/agb'] as $path) {
+            yield $path => [$path];
+        }
+    }
+
+    #[DataProvider('pages')]
+    public function testPublicPagesKeepLegalLinksAndLoadOnlyLocalAssets(string $path): void
+    {
+        $client = self::createClient();
+        // Exercise production-only template branches too: the removed GA block was hidden in tests.
+        $app = self::getContainer()->get('twig')->getGlobals()['app'];
+        self::assertInstanceOf(AppVariable::class, $app);
+        $app->setEnvironment('prod');
+
+        $crawler = $client->request('GET', $path);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('meta[name="google-site-verification"]');
+        self::assertSelectorExists('footer nav a[href="/impressum"]');
+        self::assertSelectorExists('footer nav a[href="/datenschutz"]');
+        self::assertSelectorExists('footer nav a[href="/datenschutz#cookies-speicher"]');
+        self::assertSelectorNotExists('script:not([src]), iframe, embed, object');
+        self::assertSelectorNotExists('link[rel="preconnect"], link[rel="dns-prefetch"]');
+
+        $resources = $crawler->filter('script[src], link[rel="stylesheet"][href], link[rel="preload"][href], link[rel="modulepreload"][href], img[src], source[src], video[src], video[poster], audio[src]');
+        self::assertGreaterThan(0, $resources->count());
+
+        foreach ($resources as $resource) {
+            foreach (['src', 'href', 'poster'] as $attribute) {
+                if ($resource->hasAttribute($attribute)) {
+                    self::assertMatchesRegularExpression(
+                        '~^(?:/(?!/)|data:image/)~',
+                        $resource->getAttribute($attribute),
+                        sprintf('%s: external %s resource found.', $path, $attribute),
+                    );
+                }
+            }
+        }
+
+        if ('/kontakt' !== $path) {
+            self::assertSame([], $client->getResponse()->headers->getCookies(), 'Ordinary page views must not start a session.');
+        }
+    }
+
+    public function testContactSessionCookieHasNecessarySecurityAndLifetime(): void
+    {
+        $client = self::createClient();
+        $client->request('GET', '/kontakt', server: ['HTTPS' => 'on']);
+
+        self::assertResponseIsSuccessful();
+        $cookies = $client->getResponse()->headers->getCookies();
+        self::assertCount(1, $cookies);
+        $cookie = $cookies[0];
+        // The test environment uses Symfony's mock session storage instead of native PHP sessions.
+        self::assertSame('MOCKSESSID', $cookie->getName());
+        self::assertSame('PHPSESSID', self::getContainer()->getParameter('session.storage.options')['name']);
+        self::assertSame(0, $cookie->getExpiresTime());
+        self::assertTrue($cookie->isHttpOnly());
+        // Secure=auto is resolved by native storage; the test's mock storage does not apply it.
+        self::assertSame('auto', self::getContainer()->getParameter('session.storage.options')['cookie_secure']);
+        self::assertSame('lax', $cookie->getSameSite());
+        self::assertSelectorNotExists('input[name="form_contact[consent]"][checked]');
+        self::assertSelectorExists('a[href="/datenschutz#kontakt"]');
+    }
+
+    public function testPrivacyInformationIsNavigableWithoutJavaScript(): void
+    {
+        $client = self::createClient();
+        $crawler = $client->request('GET', '/datenschutz');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('#cookies-speicher + p', 'keine Speicherung in LocalStorage oder SessionStorage');
+        self::assertSelectorTextContains('table', 'PHPSESSID');
+        $crawler->filter('nav[aria-label="Inhalt der Datenschutzerklärung"] a')->each(
+            static function (Crawler $link) use ($crawler): void {
+                self::assertCount(1, $crawler->filter((string) $link->attr('href')));
+            },
+        );
+        self::assertSelectorExists('a[href="mailto:post@ft-welt.de"]');
+    }
+}
