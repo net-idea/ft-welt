@@ -34,6 +34,12 @@ A lean Symfony application with file-based pages, a spam-hardened contact form a
 - **Typed frontend** — TypeScript, Sass and Bootstrap 5, bundled with Webpack Encore; Stimulus and Turbo are available.
 - **Quality gates** — PHPUnit, PHPStan, PHP-CS-Fixer, the TypeScript compiler, Stylelint, Prettier and Twig lint, bundled in a single [`pipeline.sh`](pipeline.sh).
 
+## AI project context
+
+[`.ai/context.json`](.ai/context.json) contains the shared developer/AI project context and the reasons behind earlier decisions. It is documentation, not application or build configuration, and is not loaded automatically. Treat its dated findings as a snapshot; current code, configuration and lockfiles remain authoritative.
+
+Optional machine-specific additions belong in `.ai/context.local.json`, which Git ignores. The portable [local example](.ai/context.local.example.json) documents its structure; use it to create a local file only if one does not already exist. Keep credentials, private keys and tokens out of all context files, including the ignored local file.
+
 ## 🧱 Tech stack
 
 | Layer    | Technology                                                                          |

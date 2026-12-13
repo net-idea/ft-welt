@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "format_version": 1,
+    "project": "ft-welt.de",
+    "repository": "ft-welt-v2",
+    "context_date": "2026-12-13",
+    "purpose": "Allgemeiner Projekt- und Architekturkontext für Entwickler und KI-Tools, abgeleitet aus dem abgeschlossenen Audit- und Implementierungs-Thread.",
+    "kind": "project_documentation",
+    "application_or_build_configuration": false,
+    "automatic_loading": false,
+    "local_additions_file": ".ai/context.local.json",
+    "local_additions_template": ".ai/context.local.example.json",
+    "evidence_policy": "Verbindliche Nutzerangaben, im Repository geprüfte Implementierung und tatsächlich geprüfte Laufzeitbedingungen unterscheiden. Der Snapshot ersetzt keine Prüfung des aktuellen Codes oder der Live-Website.",
+    "maintenance": {
+      "authoritative_sources": ["config/packages/twig.yaml", "composer.json", "composer.lock", "package.json", "yarn.lock", "src/", "assets/", "templates/", "readme.md"],
+      "update_when": ["Unternehmensdaten oder Kontaktwege ändern sich", "Architektur, Datenschutz- oder Spamschutzfunktionen ändern sich", "Abhängigkeiten oder Test-/Deployment-Verfahren ändern sich"],
+      "privacy": "Keine privaten Maschinenpfade, Zugangsdaten, Passwörter, Schlüssel oder Tokens in diesen versionierten Kontext übernehmen.",
+      "historical_values": "Versionsstände, Testzahlen, Commit- und Deployment-Angaben beziehen sich auf context_date; vor späterer Verwendung neu prüfen."
+    }
+  },
+  "authoritative_business_data": {
+    "legal_name": "FT-Welt UG (haftungsbeschränkt)",
+    "trading_name": "Fenster & Türen-Welt (FT-Welt)",
+    "managing_director": "Bartlomiej Calka",
+    "address": {
+      "street": "Droysenstr. 5",
+      "postal_code": "10629",
+      "city": "Berlin",
+      "country": "Deutschland"
+    },
+    "email": "post@ft-welt.de",
+    "phone_display": "+49 1575 / 5423430",
+    "phone_link": "tel:+4915755423430",
+    "whatsapp_display": "+49 1728 / 268640",
+    "whatsapp_link": "https://wa.me/491728268640",
+    "website": "https://ft-welt.de/",
+    "register_court": "Amtsgericht Charlottenburg",
+    "register_number": "HRB 164032 B",
+    "vat_id": "DE298999285",
+    "editorial_responsibility": {
+      "legal_reference": "§ 18 Abs. 2 MStV",
+      "name": "Bartlomiej Calka",
+      "address": "Droysenstr. 5, 10629 Berlin"
+    },
+    "consumer_dispute_resolution": {
+      "legal_reference": "§ 36 VSBG",
+      "statement": "Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    },
+    "data_protection_officer": {
+      "appointed": false,
+      "appointment_required": false,
+      "basis_of_information": "Der Nutzer bestätigte ausdrücklich, dass keine Bestellpflicht nach Art. 37 DSGVO beziehungsweise § 38 BDSG besteht.",
+      "privacy_contact": "Datenschutzanfragen gehen direkt an den Verantwortlichen."
+    },
+    "source": "Verbindliche Angaben des Nutzers; öffentliche Unternehmensdaten, keine Zugangsdaten.",
+    "independent_registry_or_vat_validation": false
+  },
+  "agency": {
+    "name": "net-idea",
+    "address": {
+      "street": "Meßweg 7",
+      "postal_code": "41542",
+      "city": "Dormagen"
+    },
+    "phone_display": "+49 (0)2133 / 22 55 868",
+    "phone_link": "tel:+4921332255868",
+    "email": "mail@net-i.de",
+    "website_display": "net-i.de/impressum",
+    "website_link": "https://net-i.de/impressum",
+    "publication": "Abschnitt Website-Entwicklung und Agentur im Impressum",
+    "contact_masking": "Agentur-E-Mail, Telefonnummer und Website werden erst per JavaScript dekodiert."
+  },
+  "binding_project_preferences": {
+    "contact_masking": {
+      "mandatory": true,
+      "reason": "Der Nutzer berichtet von massivem Spam und hat die JavaScript-Verschleierung mehrfach ausdrücklich verlangt.",
+      "requirements": [
+        "FT-Welt-E-Mail, Telefon und WhatsApp nicht als Klartext oder fertige Kontakt-Linkziele in öffentliche Templates schreiben.",
+        "Die vollständigen vorgegebenen Werte nach JavaScript-Ausführung anzeigen; keine Kürzung oder Entfernung.",
+        "Keine unmaskierten Kontaktdaten als Noscript-Fallback ergänzen.",
+        "Die lokale Kontaktinitialisierung nicht von einer Cookie-Einwilligung abhängig machen.",
+        "Auch neue Agentur-Kontaktdaten verschleiern."
+      ],
+      "clarification": "Leere Kontakt-Spans sind beabsichtigte JavaScript-Ziele, keine unfertigen Entwickler-Platzhalter. Die öffentlichen Kontaktdaten in dieser Dokumentation werden nicht als Website-HTML ausgeliefert.",
+      "technical_limit": "Verschleierung erschwert einfaches Scraping, ist aber keine Zugriffskontrolle und ersetzt den Formular-Spamschutz nicht."
+    },
+    "legal_content": [
+      "Rechtliche Firmierung und Geschäftsbezeichnung unterscheiden.",
+      "Bartlomiej Calka ist Geschäftsführer der UG; die frühere Inhaber-Bezeichnung wurde ersetzt.",
+      "Keine langen Prüfhinweise, Vorlagentexte oder Entwickler-Platzhalter im gerenderten HTML.",
+      "Keinen Datenschutzbeauftragten-Abschnitt oder entsprechenden Platzhalter anzeigen.",
+      "Keine Pflicht-Einwilligung für die reine Anfragebearbeitung verlangen."
+    ],
+    "git_workflow": {
+      "commit_messages": "Englisch, Conventional Commits",
+      "commit_structure": "Sachlich getrennte, nachvollziehbare Commits",
+      "deployment_scope": "Im Ursprungsthread waren lokale Änderungen und Commits beauftragt; es wurde nicht gepusht.",
+      "gemini": "Antworttexte für Gemini als kopierbare Entwürfe formulieren; im Thread wurde nichts extern versendet."
+    }
+  },
+  "technical_stack": {
+    "backend": {
+      "php_requirement": ">=8.4.1",
+      "framework": "Symfony 8.1.x",
+      "framework_bundle_version": "8.1.14",
+      "http_foundation_version": "8.1.14",
+      "symfony_flex_version": "2.12.0",
+      "twig_version": "3.31.1",
+      "symfony_ux": "2.x",
+      "ux_turbo_version": "2.36.4",
+      "stimulus_bundle_version": "2.36.3"
+    },
+    "frontend": {
+      "languages": ["TypeScript", "SCSS"],
+      "libraries": ["Bootstrap", "Font Awesome", "Stimulus", "Turbo"],
+      "build_system": "Webpack Encore",
+      "public_build_directory": "public/build/",
+      "node_requirement_documented": ">=20",
+      "package_manager": "Yarn Classic 1.22.22",
+      "lockfile_format": "Yarn lockfile v1"
+    },
+    "asset_delivery": {
+      "website_uses": "Webpack Encore",
+      "asset_mapper_and_importmap": "Zusätzlich installiert; die Hauptassets der Website werden über Encore eingebunden.",
+      "composer_auto_scripts": ["cache:clear", "assets:install public", "importmap:install"]
+    }
+  },
+  "central_configuration_and_relevant_files": {
+    "company_and_agency_data": {
+      "file": "config/packages/twig.yaml",
+      "globals": ["company_info", "agency_info"],
+      "note": "Elektronische Kontaktwerte bleiben kodiert im lokalen Kontaktskript."
+    },
+    "layout": "templates/base.html.twig",
+    "footer": "templates/partials/footer.html.twig",
+    "imprint": "templates/pages/impressum.html.twig",
+    "privacy_policy": "templates/pages/datenschutz.html.twig",
+    "contact_page": "templates/pages/kontakt.html.twig",
+    "terms": "templates/pages/agb.html.twig",
+    "page_metadata": "content/_pages.php",
+    "contact_masking": "assets/scripts/contacts.ts",
+    "contact_form_frontend": "assets/scripts/contact-form.ts",
+    "proof_of_work_frontend": "assets/scripts/proof-of-work.ts",
+    "contact_form_definition": "src/Form/FormContactType.php",
+    "contact_entity": "src/Entity/FormContactEntity.php",
+    "contact_processing": "src/Service/FormContactService.php",
+    "shared_form_processing": "src/Service/AbstractFormService.php",
+    "spam_challenge_backend": "src/Service/FormChallengeService.php",
+    "mailer": "src/Service/MailManService.php",
+    "audit_documentation": "readme.md"
+  },
+  "privacy_and_consent_architecture": {
+    "google_analytics": {
+      "original_finding": "Basistemplate und ausgeliefertes HTML enthielten einen ohne Einwilligungsprüfung initialisierten Universal-Analytics-Block.",
+      "script": "google-analytics.com/analytics.js",
+      "tracking_id": "UA-40654592-1",
+      "original_behavior": "Im Produktionszweig wurde unmittelbar ein Pageview-Aufruf vorbereitet.",
+      "resolution": "Der gesamte Analytics-Block wurde entfernt.",
+      "evidence_limit": "Der Code belegte eine ungeschützte Einbindung. Wegen der Abschaltung von Universal Analytics bewies er allein keine aktuell funktionierende Besucherauswertung."
+    },
+    "consent_banner": {
+      "implemented": false,
+      "reason": "Nach Entfernung von Analytics keine optionalen Analyse-, Marketing- oder automatisch geladenen Drittanbieter-Dienste im Website-Code gefunden.",
+      "stored_consent_decision": false,
+      "footer_link": "/datenschutz#cookies-speicher",
+      "footer_link_label": "Cookies & Browser-Speicher"
+    },
+    "rules_for_future_optional_services": [
+      "Vor aktiver Einwilligung keine Initialisierung oder Datenübertragung; auch Skript-, Iframe-, Pixel-Anfragen und cookielose Tracking-Pings berücksichtigen.",
+      "Optionale Kategorien standardmäßig false; Alle akzeptieren, Nur notwendige/Ablehnen und Einstellungen gleichwertig auf der ersten Ebene anbieten.",
+      "Entscheidung mit Zeitstempel und Consent-Version speichern; dauerhaften Footer-Zugang für Änderung und Widerruf bereitstellen.",
+      "Datenschutzerklärung und technische Tests vor Einführung ergänzen."
+    ],
+    "self_hosting": {
+      "confirmed_in_repository_and_build": ["Futura-Schriften", "Font-Awesome-Schriften und Icons", "Bootstrap", "Website-JavaScript", "Stylesheets", "Bilder", "WhatsApp-Symbol"],
+      "external_embeds_found": false,
+      "automatic_maps_or_video_players_found": false,
+      "google_fonts_or_asset_cdn_found": false,
+      "production_css_urls_checked": 40
+    },
+    "external_links": {
+      "whatsapp": "Einfacher wa.me-Link mit lokalem Icon, kein Widget und kein SDK.",
+      "agency": "Normaler externer Link; Ziel wird lokal per JavaScript eingesetzt.",
+      "referrer_protection": "WhatsApp- und Agentur-Links verwenden noreferrer.",
+      "consent_clarification": "Das Öffnen eines externen Links ist keine pauschale Einwilligung in sämtliche Verarbeitungen des externen Dienstes."
+    }
+  },
+  "cookie_and_storage_inventory": {
+    "production_session_cookie": {
+      "name": "PHPSESSID",
+      "purpose": ["CSRF-Schutz des Kontaktformulars", "Begrenzung missbräuchlicher Formularübermittlungen"],
+      "created_when": "Bereits beim Rendern von /kontakt wegen des serverseitigen CSRF-Tokens",
+      "configuration_file": "config/packages/framework.yaml",
+      "cookie_lifetime": 0,
+      "http_only": true,
+      "same_site": "Lax",
+      "secure": "Bei HTTPS über cookie_secure: auto",
+      "browser_lifetime_note": "Browser-Sitzungswiederherstellung kann den Sitzungs-Cookie erhalten.",
+      "server_lifetime": "Die tatsächliche serverseitige Bereinigung ist nicht allein durch die Browser-Cookie-Laufzeit festgelegt."
+    },
+    "server_session_values": [
+      {
+        "key": "_csrf/form_contact beziehungsweise _csrf/https-form_contact",
+        "purpose": "Stateful CSRF-Token des Kontaktformulars"
+      },
+      {
+        "key": "cf_times",
+        "purpose": "Zeitpunkte für die formularbezogene Missbrauchsbegrenzung"
+      },
+      {
+        "key": "theme",
+        "purpose": "Lesender Fallback im MailManService für das E-Mail-Design",
+        "limitation": "Das aktuelle Frontend speichert oder überträgt keinen Theme-Wert aus LocalStorage."
+      }
+    ],
+    "dormant_csrf_cookie_helper": {
+      "file": "assets/controllers/csrf_protection_controller.js",
+      "possible_cookie_names": ["csrf-token_<Token>", "__Host-csrf-token_<Token>"],
+      "possible_operations": ["Cookie setzen", "Cookie nach Formularübermittlung löschen"],
+      "current_status": "Nicht im aktuellen Encore-Einstieg geladen: assets/bootstrap.ts registriert lokale TS/TSX-Controller, der Helfer ist eine JS-Datei.",
+      "related_configuration": "Kontaktformular verwendet die stateful Token-ID form_contact und data-turbo=false."
+    },
+    "turbo": {
+      "conditional_cookie_read": "CSRF-Cookie-Lesefunktion für unsichere HTTP-Methoden bei vorhandenem csrf-param-Meta-Element; dieses ist aktuell nicht vorhanden.",
+      "history_storage": ["history.state", "history.pushState", "history.replaceState", "Wiederherstellungskennung und Navigationsindex"],
+      "memory_storage": ["Scrollzustände", "Bis zu zehn Seiten-Snapshots"],
+      "classification": "Navigation und Wiederherstellung, keine implementierte Besucheranalyse"
+    },
+    "web_storage": {
+      "local_storage": "Keine implementierten Zugriffe gefunden",
+      "session_storage": "Keine implementierten Zugriffe gefunden",
+      "indexed_db": "Keine implementierten Zugriffe gefunden",
+      "service_worker_or_cache_api": "Keine implementierten Zugriffe gefunden",
+      "tracking_beacons": "Keine implementierten Zugriffe gefunden",
+      "normal_http_cache": "Normale Browser-Zwischenspeicherung lokal ausgelieferter Assets"
+    },
+    "development_only_observations": {
+      "cookies": ["main_deauth_profile_token", "main_auth_profile_token"],
+      "origin": "Symfony-Security-Profiler im Entwicklungsbetrieb nach dem Framework-Update",
+      "distinction": "Nicht mit der Produktions-Cookie-Situation gleichsetzen."
+    },
+    "native_production_smoke_test": {
+      "home_page": "HTTP 200, bei frischem Besuch kein neuer Cookie",
+      "contact_page": "HTTP 200, PHPSESSID mit HttpOnly und SameSite=Lax",
+      "privacy_and_imprint": "HTTP 200, keine zusätzlichen Cookies erzeugt"
+    },
+    "historical_analytics_cookies": "Alte Analytics-Cookies können bis zu ihrer bisherigen Ablaufzeit verbleiben; der entfernte Code liest oder erneuert sie nicht mehr."
+  },
+  "contact_form_and_spam_protection": {
+    "endpoint": "POST /api/contact",
+    "frontend_transport": "Lokaler JSON-fetch beim Absenden",
+    "required_fields": ["Name", "E-Mail", "Nachricht"],
+    "optional_phone": true,
+    "mandatory_consent_checkbox": false,
+    "legal_basis": {
+      "precontractual_or_contractual_inquiries": "Art. 6 Abs. 1 lit. b DSGVO",
+      "other_inquiries": "Art. 6 Abs. 1 lit. f DSGVO"
+    },
+    "privacy_notice": "Informationstext unter dem Formular mit Direktlink zu /datenschutz#kontakt",
+    "legacy_consent_database_field": {
+      "retained": true,
+      "reason": "Historische Werte ohne unnötige Schemaänderung erhalten",
+      "new_inquiries": "Benötigen keine Einwilligung und speichern nicht künstlich consent=true.",
+      "validation": "Frühere Assert-IsTrue-Pflicht entfernt."
+    },
+    "honeypots": {
+      "fields": ["website", "emailrep"],
+      "website_persisted": false,
+      "emailrep_persisted": false,
+      "protection": ["Wrapper mit hidden und aria-hidden=true", "tabindex=-1", "autocomplete=off", "aria-hidden=true an Eingabefeldern", "Zusätzliche CSS-Regel .rep mit display:none"],
+      "requirement": "Auch ohne CSS nicht für normale Nutzer sichtbar oder fokussierbar."
+    },
+    "proof_of_work": {
+      "third_party_captcha": false,
+      "implementation": "Eigene signierte Challenge mit lokal berechnetem SHA-256-Nachweis",
+      "difficulty_bits": 14,
+      "minimum_age_seconds": 3,
+      "maximum_age_seconds": 86400,
+      "replay_protection": "Verbrauchte Challenges werden serverseitig unter Lock gegen Wiederverwendung gesichert.",
+      "server_cache_prefix": "form_challenge_",
+      "maximum_cache_ttl": "Bis zum Challenge-Ablauf zuzüglich 60 Sekunden"
+    },
+    "rate_limit": {
+      "scope": "Pro Sitzung",
+      "minimum_interval_seconds": 30,
+      "maximum_submissions_per_hour": 10,
+      "session_key": "cf_times",
+      "retention_note": "Alte Zeitpunkte werden bei weiterer Auswertung ausgefiltert; keine garantierte sofortige Löschung im Session-Backend."
+    },
+    "quarantine": {
+      "behavior": "Verdächtige Anfragen werden gespeichert, aber nicht per E-Mail weitergeleitet.",
+      "response": "Reguläre Erfolgsmeldung, damit die Einstufung nicht offengelegt wird.",
+      "automatic_deletion": "Keine automatische Löschroutine für Anfragen oder Quarantäne implementiert."
+    },
+    "stored_metadata": ["IP-Adresse", "User-Agent", "Zeitpunkt", "Website-Host"]
+  },
+  "legal_pages": {
+    "imprint": {
+      "route": "/impressum",
+      "contains": [
+        "Vollständige UG-Firmierung und Geschäftsbezeichnung",
+        "Geschäftsführer",
+        "Anschrift und maskierte Kontaktwege",
+        "Amtsgericht Charlottenburg und HRB 164032 B",
+        "USt-IdNr. DE298999285",
+        "Verantwortlichkeit nach § 18 Abs. 2 MStV",
+        "Vorgegebener Hinweis nach § 36 VSBG",
+        "Agenturangaben net-idea"
+      ]
+    },
+    "privacy_policy": {
+      "route": "/datenschutz",
+      "date": "2026-12-13",
+      "responsible_entity": "FT-Welt UG (haftungsbeschränkt), vertreten durch Geschäftsführer Bartlomiej Calka",
+      "contains": [
+        "Verantwortlichen- und Kontaktangaben",
+        "Hosting und Server-Logfiles",
+        "Notwendige Cookies und Speicherzugriffe",
+        "Lokale Assets",
+        "Kontaktformular, E-Mail und Telefon",
+        "Freiwilliger WhatsApp-Kontakt",
+        "Empfänger und Speicherdauern",
+        "Betroffenenrechte und Beschwerdemöglichkeiten"
+      ],
+      "rights": [
+        "Art. 15 DSGVO: Auskunft",
+        "Art. 16 DSGVO: Berichtigung",
+        "Art. 17 DSGVO: Löschung",
+        "Art. 18 DSGVO: Einschränkung",
+        "Art. 19 DSGVO: Empfängerinformation",
+        "Art. 20 DSGVO: Datenübertragbarkeit",
+        "Art. 21 DSGVO: Widerspruch",
+        "Art. 7 Abs. 3 DSGVO: Widerruf",
+        "Art. 77 DSGVO: Beschwerde"
+      ],
+      "supervisory_authority": {
+        "name": "Berliner Beauftragte für Datenschutz und Informationsfreiheit",
+        "address": "Alt-Moabit 59–61, 10555 Berlin",
+        "phone": "+49 30 13889-0",
+        "email": "mailbox@datenschutz-berlin.de",
+        "website": "https://www.datenschutz-berlin.de/ueber-uns/kontakt"
+      }
+    },
+    "hosting": {
+      "provider": "Host Europe GmbH",
+      "address": "Hansestraße 111, 51149 Köln, Deutschland",
+      "location_text": "Deutschland, insbesondere Köln, beziehungsweise tarifabhängig EU/EWR",
+      "processing_basis": "Art. 6 Abs. 1 lit. f DSGVO",
+      "processor_agreement_reference": "Art. 28 DSGVO",
+      "regular_log_retention_text": "Löschung nach wenigen Tagen, spätestens nach 14 Tagen",
+      "exception": "Erforderliche längere Aufbewahrung bei konkreten Sicherheitsvorfällen oder gesetzlichen Pflichten",
+      "evidence_limit": "Tarif, tatsächlicher Serverstandort, geltende AVV und produktive Löschkonfiguration wurden nicht im Kundenportal geprüft."
+    },
+    "whatsapp": {
+      "provider": "WhatsApp Ireland Limited",
+      "voluntary": true,
+      "data_categories": ["Telefonnummer", "Gegebenenfalls übermittelter Profilname", "Nachrichteninhalt", "Technische Verbindungsdaten beim Öffnen des Links"],
+      "legal_basis_described": ["Art. 6 Abs. 1 lit. b DSGVO für vorvertragliche oder vertragliche Anfragen", "Art. 6 Abs. 1 lit. a DSGVO bei gesonderter ausdrücklicher Einwilligung für weitere Nutzung"],
+      "third_country_transfer_information": ["Mögliche Übermittlungen insbesondere in die USA", "EU-US Data Privacy Framework bei gültiger einschlägiger Zertifizierung", "Standardvertragsklauseln der EU-Kommission"],
+      "privacy_link": "https://www.whatsapp.com/legal/privacy-policy-eea"
+    },
+    "public_template_markers": {
+      "remaining": false,
+      "searched_patterns": ["BITTE PRÜFEN", "VOR- UND NACHNAME", "ZU ERGÄNZEN", "VOR VERÖFFENTLICHUNG"],
+      "contact_dom_targets_are_intentional": true
+    },
+    "additional_consistency_updates": ["Footer verwendet zentrale Unternehmensdaten.", "AGB-Einleitung nennt die UG als Vertragspartner.", "Veraltete TMG-Angaben in Impressums-Metadaten durch DDG ersetzt."]
+  },
+  "javascript_contact_implementation": {
+    "file": "assets/scripts/contacts.ts",
+    "encoding": "Kontaktwerte werden aus Zeichencodes rekonstruiert.",
+    "company_targets": [".contact-email", ".contact-phone", ".contact-whatsapp"],
+    "agency_targets": [".agency-email", ".agency-phone", ".agency-website"],
+    "initialization": ["Bei DOM-Bereitschaft", "Nach turbo:load"],
+    "idempotence": "data-contact-rendered verhindert erneute Verarbeitung bereits erzeugter Links.",
+    "preserved_behavior": ["Vollständige Kontaktwerte", "Korrekte mailto-, tel- und HTTPS-Linkziele", "Tastaturbedienbare Links", "Vorhandene Button-Klassen und Beschriftungen", "Keine doppelten WhatsApp-Icons", "Referrer-Unterdrückung für entsprechende externe Links"],
+    "scope_of_plaintext_checks": "Eigene FT-Welt- und Agentur-Kontakte; öffentliche Behördenkontakte und die bestehende FT-Welt-Website-URL sind davon zu unterscheiden."
+  },
+  "php_86_compatibility_resolution": {
+    "reported_failure": "composer install brach beim Auto-Skript cache:clear ab.",
+    "blocking_warning": "StrictSessionHandler implementierte das unter PHP 8.6 erwartete create_sid() nicht.",
+    "additional_deprecation": "Flex 2.10 enthielt einen unter PHP 8.6 beanstandeten return aus einem finally-Block.",
+    "original_versions": {
+      "symfony": "8.0.x",
+      "http_foundation": "8.0.8",
+      "flex": "2.10.0"
+    },
+    "resolution": [
+      "Symfony regulär über Composer auf 8.1 aktualisiert.",
+      "Flex auf 2.12 und Twig sowie notwendige Abhängigkeiten aktualisiert.",
+      "PHP-Mindestversion auf 8.4.1 präzisiert.",
+      "composer.json, composer.lock und generierte Konfigurationsreferenz gemeinsam aktualisiert."
+    ],
+    "rejected_upgrade_path": {
+      "candidate": "Symfony 8.2",
+      "reason": "AssetMapper 8.2 kollidierte mit UX 2 und hätte ein zusätzliches UX-3-Upgrade erfordert.",
+      "decision": "Für diesen Fehler die kompatible und zum Prüfzeitpunkt noch gepflegte 8.1-Reihe verwenden."
+    },
+    "test_adjustments": {
+      "issue": "Neue Symfony-Testbasisklassen besitzen eine statische runCommand-Methode.",
+      "resolution": "Private gleichnamige Helfer in den beiden Command-Testklassen in runContactCommand umbenannt."
+    },
+    "verification": [
+      "composer install mit allen Auto-Skripten erfolgreich",
+      "composer validate --strict erfolgreich",
+      "Plattformanforderungen unter PHP 8.6 erfüllt",
+      "composer audit meldete nach dem Update keine Sicherheitsadvisories",
+      "PHPStan für src ohne Fehler",
+      "Nativer Produktions-HTTP- und Session-Test erfolgreich"
+    ],
+    "maintenance_rules": ["Keine manuellen Vendor-Patches als dauerhafte Fehlerlösung.", "Fehlermeldungen nicht lediglich unterdrücken.", "Nach Framework-Upgrades auch Produktionscache neu aufbauen.", "Versions- und Supportangaben vor künftigen Upgrades neu prüfen."],
+    "tooling_observation": "PHP-CS-Fixer warnte unter PHP 8.6 vor eingeschränkter Versionsunterstützung; betroffene reine Formatprüfungen liefen explizit mit allow-unsupported-php-version."
+  },
+  "yarn_configuration": {
+    "initial_discovery": {
+      "repository_expectation": "Yarn Classic mit versionierter v1-Lockdatei",
+      "observed_migration": "Lockdatei war ins moderne Format konvertiert; zusätzliche .yarnrc.yml und .yarn/install-state.gz unversioniert vorhanden.",
+      "missing_guard": "Zuvor keine packageManager-Version gepinnt."
+    },
+    "final_state": {
+      "package_manager_field": "yarn@1.22.22",
+      "lockfile": "Ursprüngliches Classic-Format wiederhergestellt",
+      "ignored_local_paths": ["/.yarn/", "/.yarnrc.yml"],
+      "local_files_deleted": false,
+      "backup": "Lokale Modern-Lockdatei und Konfiguration vor der Bereinigung außerhalb des Repositorys gesichert.",
+      "ci_install": "yarn install --frozen-lockfile",
+      "deployment_install": "yarn install --frozen-lockfile"
+    },
+    "verification": "Isolierte Installation mit Yarn 1.22.22 und frozen-lockfile erfolgreich; vorhandenes Projekt-node_modules dafür nicht ersetzt.",
+    "without_global_yarn": ["npx --yes yarn@1.22.22 install --frozen-lockfile", "npx --yes yarn@1.22.22 run build"],
+    "scope_note": "Ignorieren der .yarnrc.yml gilt für die bewusst beibehaltene Classic-Konfiguration. Bei ausdrücklich gewünschter Migration auf modernes Yarn die Behandlung der Projektkonfiguration neu entscheiden."
+  },
+  "verification_and_test_strategy": {
+    "recorded_results": {
+      "php_tests": 108,
+      "php_assertions": 609,
+      "php_result": "Erfolgreich",
+      "chrome_contact_test": "Erfolgreich, nicht übersprungen",
+      "production_build": "Erfolgreich",
+      "typescript": "Erfolgreich",
+      "twig_templates": "18 Templates mit gültiger Syntax",
+      "yaml": "Geänderte Konfiguration erfolgreich geprüft",
+      "production_legal_page_rendering": "Beide Seiten mit UG-Daten und maskierten elektronischen Kontakten erfolgreich gerendert",
+      "placeholder_scan": "Keine alten Entwickler-Platzhalter gefunden",
+      "production_script_scan": "FT-Welt- und Agenturkontakte weiterhin kodiert"
+    },
+    "important_test_files": [
+      "tests/Controller/PrivacyTest.php",
+      "tests/Controller/ContactControllerTest.php",
+      "tests/Controller/ContactPageRenderTest.php",
+      "tests/Entity/FormContactEntityTest.php",
+      "tests/Service/FormContactServiceTest.php",
+      "tests/Integration/ContactFormIntegrationTest.php",
+      "tests/Command/ContactListCommandTest.php",
+      "tests/Command/ContactQuarantineCommandTest.php",
+      "tests/Frontend/contacts.test.cjs"
+    ],
+    "browser_test_scope": "Echter Chrome/Chromium mit isoliertem temporärem Profil prüft Kontakt-JavaScript, vollständige Werte, mehrere Einbindungsstellen, Turbo-Navigation und Idempotenz.",
+    "browser_test_limit": "Kein vollständiger Netzwerk-Audit der veröffentlichten Website.",
+    "commands": [
+      "php vendor/bin/phpunit -c phpunit.dist.xml tests",
+      "node --test tests/Frontend/contacts.test.cjs",
+      "node_modules/.bin/tsc --noEmit",
+      "node_modules/.bin/encore production --config webpack.config.cjs",
+      "php bin/console lint:twig templates",
+      "php bin/console lint:yaml config/packages/twig.yaml",
+      "composer validate --strict",
+      "composer audit",
+      "git diff --check"
+    ],
+    "practical_pitfalls": [
+      "Vor Datenschutz-Ressourcentests Produktionsassets bauen: Dev-Server kann localhost:8080-Einträge hinterlassen.",
+      "Test-Storage verwendet MOCKSESSID; nativer konfigurierter Name ist PHPSESSID.",
+      "Secure=auto wird vom nativen Storage, nicht identisch vom Mock-Storage aufgelöst.",
+      "Kontakt-Tests semantisch halten, nicht unnötig den unmittelbar ersten Absatz voraussetzen.",
+      "APP_ENV und APP_DEBUG zuverlässig setzen; beim lokalen PHP-Server war variables_order=EGPCS hilfreich.",
+      "Alte Container nach Dependency-Updates durch Neuaufbau des Produktionscaches ersetzen."
+    ]
+  },
+  "discovery_history": [
+    {
+      "trigger": "Google Analytics beim ersten Aufruf ohne Banner gemeldet.",
+      "investigation": "Basistemplate, ausgeliefertes HTML und rechtliche Quellen geprüft.",
+      "finding": "Universal-Analytics-Code ohne Einwilligungsprüfung vorhanden.",
+      "decision": "Block entfernen; keine unbelegte Aussage über aktuelle Auswertung trotz abgeschaltetem Universal Analytics."
+    },
+    {
+      "trigger": "Umfassender Cookie-, Storage- und Drittanbieter-Audit beauftragt.",
+      "investigation": "Frontend, Backend, Templates, Konfiguration, Assets, Bibliotheken und Bundles untersucht.",
+      "finding": "Notwendige Sessions und technische Navigationsspeicherung, keine weiteren aktiven optionalen Tracker gefunden.",
+      "decision": "Kein überflüssiger Consent-Layer; transparente Dokumentation und dauerhaft erreichbare Cookie-Informationen."
+    },
+    {
+      "trigger": "Datenschutzerklärung war zunächst nur kurz und allgemein.",
+      "finding": "Hosting, Metadaten, Speicherfristen, WhatsApp und vollständige Rechte unzureichend beschrieben.",
+      "decision": "Strukturierte Erklärung aufgebaut; unbekannte Angaben zunächst markiert und später gemäß Nutzerangaben finalisiert."
+    },
+    {
+      "trigger": "Entfernung der Pflicht-Einwilligung für Kontaktanfragen verlangt.",
+      "finding": "Auch Formular und Entity-Validierung verlangten consent=true.",
+      "decision": "UI und Backend gemeinsam bereinigt, historische Werte erhalten und keine Einwilligung für neue Anfragen erfunden."
+    },
+    {
+      "trigger": "Frage nach Webseite-Feld und Barrierearmut des Spamschutzes.",
+      "finding": "Webseite und emailrep waren Honeypots, keine benötigten Kundendaten.",
+      "decision": "Beide behalten, zusätzlich zu CSS mit HTML- und Accessibility-Attributen verbergen."
+    },
+    {
+      "trigger": "Beim Ausbau der Rechtstexte hatte der Assistent statische Klartext-Kontaktlinks ergänzt.",
+      "user_correction": "JavaScript-Verschleierung wegen massiven Spams ausdrücklich obligatorisch.",
+      "decision": "Klartext-Links zurückgenommen, Verschleierung wiederhergestellt und durch Browser-Tests abgesichert.",
+      "additional_finding": "Initialisierung muss auch nach Turbo-Navigation funktionieren.",
+      "resolution": "turbo:load-Unterstützung und idempotente Verarbeitung ergänzt."
+    },
+    {
+      "trigger": "Host Europe als Hosting-Anbieter verbindlich geliefert.",
+      "decision": "Anbieter und Anschrift übernommen, Standort und Retention beschrieben.",
+      "limit": "Kein Kundenportal- oder individueller AVV-Zugriff; Betriebsdaten dadurch nicht unabhängig bestätigt."
+    },
+    {
+      "trigger": "Kein Datenschutzbeauftragter und keine Bestellpflicht bestätigt.",
+      "decision": "Hinweis vollständig entfernt; Datenschutzanfragen direkt an Verantwortlichen."
+    },
+    {
+      "trigger": "Anfangs kein eindeutig belegter Inhabername.",
+      "finding": "Paketautor und generische Mail-Konfiguration belegen keine Inhaberschaft.",
+      "decision": "Keinen Entwicklernamen übernehmen; zunächst kurzen Platzhalter verwenden."
+    },
+    {
+      "trigger": "Nutzer trug Bartlomiej Calka ein und teilte Kontaktblock auf mehrere Absätze auf.",
+      "decision": "Drei Verantwortlichen-Angaben geprüft und Tests aktualisiert; unnötig strukturabhängigen Kontaktselektor angepasst."
+    },
+    {
+      "trigger": "composer install scheiterte unter PHP 8.6.",
+      "finding": "Alte Symfony-Session-Implementierung und Flex inkompatibel.",
+      "decision": "Reguläres Dependency-Update statt Vendor-Patch oder Fehlerunterdrückung.",
+      "constraint": "Symfony 8.2 hätte zusätzlich UX-Hauptversionsupgrade erfordert; kompatible 8.1-Reihe gewählt."
+    },
+    {
+      "trigger": "Vollständige finale UG-Daten geliefert.",
+      "finding": "Natürliche-Person-Anbieterkennzeichnung durch juristische Person mit Geschäftsführer ersetzen.",
+      "decision": "UG-Daten zentralisiert, Register/USt-ID/VSBG/Agentur ergänzt und Footer, Metadaten sowie AGB-Anbieterbezeichnung angeglichen."
+    },
+    {
+      "trigger": "Unversionierte Yarn-Dateien hinterfragt und Commits beauftragt.",
+      "finding": "Modern-Yarn-Migration bei dokumentiertem Classic-Projekt.",
+      "decision": "Migration lokal sichern, Classic-Lockdatei wiederherstellen, Yarn pinnen, lokale Modern-Dateien ignorieren und drei englisch benannte Commits erstellen."
+    }
+  ],
+  "commits_and_delivery_state": {
+    "recorded_branch": "main",
+    "created_commits": [
+      {
+        "hash": "275cb40",
+        "subject": "fix: restore PHP 8.6 compatibility with Symfony 8.1",
+        "scope": "Composer, Lockdatei, Konfigurationsreferenz, Command-Testhelfer und technische Dokumentation"
+      },
+      {
+        "hash": "140ea47",
+        "subject": "feat: finalize FT-Welt UG legal details and masked agency contacts",
+        "scope": "Unternehmensdaten, Rechtstexte, Footer, Metadaten, maskierte Agenturkontakte und Regressionstests"
+      },
+      {
+        "hash": "0fe2988",
+        "subject": "chore: pin Yarn Classic and ignore local Yarn state",
+        "scope": "Yarn-Pinning, Ignore-Regeln, frozen CI-/Deployment-Installationen und Dokumentation"
+      }
+    ],
+    "recorded_state_after_those_commits": "Arbeitsverzeichnis war sauber; lokale Yarn-Dateien waren ignoriert. Keine Aussage über den späteren Arbeitsstand.",
+    "push_performed_in_origin_thread": false,
+    "deployment_performed_in_origin_thread": false,
+    "deployment_behavior": "Laut Repository-Dokumentation löst ein Push auf main über Plesk/Git-Integration das Deployment aus.",
+    "live_site_verification": "Abschließende Änderungen lokal geprüft; erneute Prüfung der veröffentlichten Website nach Deployment liegt außerhalb der hier bestätigten Ergebnisse."
+  },
+  "operational_limits_and_follow_up": [
+    "Öffentliche Rechtstexte allein belegen keine vollständige organisatorische oder rechtliche Konformität.",
+    "Host-Europe-Tarif, tatsächlicher Standort, AVV und produktive Logfile-Rotation nicht im Kundenportal verifiziert.",
+    "Löschung abgeschlossener Anfragen muss betrieblich auch in Datenbank, Postfächern, Quarantäne und Backups umgesetzt werden; automatische Löschroutine wurde nicht implementiert.",
+    "SMTP-Dienstleister, WhatsApp-Produktvariante, Vertragsverhältnisse und zusätzliche Empfänger sind nicht vollständig durch Website-Code belegbar.",
+    "Register- und Umsatzsteuerdaten stammen verbindlich vom Nutzer und wurden nicht unabhängig validiert.",
+    "Nach Deployment reale Netzwerkaufrufe und Cookies mit frischem Browserprofil erneut prüfen.",
+    "Supportstatus und Versionen von Framework, PHP und Build-Werkzeugen vor künftigen Updates neu prüfen."
+  ]
+}

@@ -8,6 +8,9 @@
 ## Environment
 .env
 
+## Local AI context (shared context and local example remain versionable)
+/.ai/context.local.json
+
 # Cache and log files
 *.cache
 *.log
