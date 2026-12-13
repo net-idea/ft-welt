@@ -31,7 +31,6 @@ class ContactFormIntegrationTest extends DatabaseTestCase
                 'email'   => 'integration@test.com',
                 'phone'   => '+49 123 456789',
                 'message' => 'This is an integration test message with more than 10 characters',
-                'consent' => true,
                 '_token'  => $csrfToken,
             ] + self::issueSolvedChallenge(static::getContainer()->get(FormChallengeService::class)),
         ]);
@@ -66,7 +65,7 @@ class ContactFormIntegrationTest extends DatabaseTestCase
             'integration test message',
             strtolower($submission->getMessage()),
         );
-        $this->assertTrue($submission->getConsent());
+        $this->assertFalse($submission->getConsent(), 'An inquiry must be accepted without consent.');
         $this->assertFalse($submission->isQuarantined(), 'A solved challenge must not end up in quarantine');
 
         // Verify metadata was saved
@@ -92,7 +91,6 @@ class ContactFormIntegrationTest extends DatabaseTestCase
                     'name'    => 'Spammer User',
                     'email'   => 'spammer@example.com',
                     'message' => 'This is a spam message integration test.',
-                    'consent' => true,
                     '_token'  => $csrfToken,
                 ],
             ]);

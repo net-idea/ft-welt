@@ -1,4 +1,6 @@
-(function () {
+// Keep contact values encoded here; templates must only contain placeholders.
+// Re-run after Turbo navigation so every legal/contact page receives complete links.
+function renderContacts(): void {
   const d: Document = document;
 
   const emailUser: number[] = [112, 111, 115, 116];
@@ -47,7 +49,7 @@
   const whatsappE164Digits: string = normalizePhoneToE164Digits(rawWhatsappNational, '49');
 
   // Email links (supports multiple)
-  const emailElements = Array.from(d.querySelectorAll<HTMLElement>('.contact-email'));
+  const emailElements = Array.from(d.querySelectorAll<HTMLElement>('.contact-email:not([data-contact-rendered])'));
   const emailElementById = d.getElementById('contact-email');
 
   if (emailElements.length === 0 && emailElementById) emailElements.push(emailElementById);
@@ -57,11 +59,13 @@
     a.href = 'mailto:' + email;
     a.textContent = email;
     a.rel = 'nofollow';
+    a.className = emailElement.className;
+    a.dataset.contactRendered = 'true';
     emailElement.replaceWith(a);
   });
 
   // Phone links (supports multiple)
-  const phoneElements = Array.from(d.querySelectorAll<HTMLElement>('.contact-phone'));
+  const phoneElements = Array.from(d.querySelectorAll<HTMLElement>('.contact-phone:not([data-contact-rendered])'));
   const phoneElementById = d.getElementById('contact-phone');
 
   if (phoneElements.length === 0 && phoneElementById) phoneElements.push(phoneElementById);
@@ -75,11 +79,13 @@
 
     a.textContent = phoneText;
     a.rel = 'nofollow';
+    a.className = phoneElement.className;
+    a.dataset.contactRendered = 'true';
     phoneElement.replaceWith(a);
   });
 
   // WhatsApp links (supports multiple) - single known icon path
-  const whatsappElements = Array.from(d.querySelectorAll<HTMLElement>('.contact-whatsapp'));
+  const whatsappElements = Array.from(d.querySelectorAll<HTMLElement>('.contact-whatsapp:not([data-contact-rendered])'));
   const whatsappElementById = d.getElementById('contact-whatsapp');
 
   if (whatsappElements.length === 0 && whatsappElementById) {
@@ -98,6 +104,7 @@
       whatsappAnchor.target = '_blank';
       // External navigation only: no widget, SDK, preconnect or referrer transmission.
       whatsappAnchor.rel = 'nofollow noopener noreferrer';
+      whatsappAnchor.dataset.contactRendered = 'true';
 
       // Display as inline-flex so the icon and text are vertically centered
       whatsappAnchor.style.display = 'inline-flex';
@@ -142,4 +149,12 @@
       whatsappElement.replaceWith(whatsappAnchor);
     });
   }
-})();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderContacts, { once: true });
+} else {
+  renderContacts();
+}
+
+document.addEventListener('turbo:load', renderContacts);

@@ -139,7 +139,7 @@ class FormContactEntityTest extends TestCase
         $this->assertStringContainsString('höchstens', (string) $violations->get(0)->getMessage());
     }
 
-    public function testValidationFailsForFalseConsent(): void
+    public function testValidInquiryDoesNotRequireConsent(): void
     {
         $entity = new FormContactEntity();
         $entity->setName('John Doe');
@@ -149,11 +149,7 @@ class FormContactEntityTest extends TestCase
 
         $violations = $this->validator->validate($entity);
 
-        $this->assertGreaterThan(0, count($violations));
-        $this->assertStringContainsString(
-            'Datenverarbeitung',
-            (string) $violations->get(0)->getMessage(),
-        );
+        $this->assertCount(0, $violations);
     }
 
     public function testValidationPassesForValidEntity(): void

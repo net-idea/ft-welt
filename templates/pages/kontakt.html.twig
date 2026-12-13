@@ -44,7 +44,7 @@
             {% endfor %}
           </div>
 
-          <div class="mb-3 rep">
+          <div class="mb-3 rep" hidden aria-hidden="true">
             {{ form_label(form.emailrep) }}
             {{ form_widget(form.emailrep) }}
           </div>
@@ -59,7 +59,7 @@
             {% endfor %}
           </div>
 
-          <div class="mb-3 rep">
+          <div class="mb-3 rep" hidden aria-hidden="true">
             {{ form_label(form.website) }}
             {{ form_widget(form.website) }}
           </div>
@@ -68,20 +68,6 @@
             {{ form_label(form.message, null, { label_attr: { class: 'form-label' } }) }}
             {{ form_widget(form.message, { attr: { class: (form.message.vars.errors|length) > 0 ? 'form-control is-invalid' : 'form-control' } }) }}
             {% for error in form.message.vars.errors %}
-              <div class="invalid-feedback d-block">
-                {{ error.message }}
-              </div>
-            {% endfor %}
-          </div>
-
-          <div class="mb-3">
-            {{ form_widget(form.consent, { attr: { class: (form.consent.vars.errors|length) > 0 ? 'form-check-input is-invalid' : 'form-check-input' } }) }}
-            {{ form_label(form.consent, null, { label_attr: { class: 'form-check-label' } }) }}
-            <p class="form-text mb-0">
-              Informationen zu Verarbeitung, Speicherdauer und Widerruf finden Sie in der
-              <a href="{{ path('app_page', { slug: 'datenschutz' }) }}#kontakt">Datenschutzerklärung zur Kontaktaufnahme</a>.
-            </p>
-            {% for error in form.consent.vars.errors %}
               <div class="invalid-feedback d-block">
                 {{ error.message }}
               </div>
@@ -105,8 +91,11 @@
             <div class="card-body">
               <h4 class="card-title"><i class="fas fa-info-circle me-2"></i>Datenschutz</h4>
               <p class="card-text mb-0">
-                Wir verarbeiten Ihre Angaben zur Bearbeitung Ihrer Anfrage und zum Schutz vor Missbrauch. Informationen zu Speicherdauern, möglichen Aufbewahrungspflichten und Ihren Rechten finden Sie in unserer
-                <a href="{{ path('app_page', { slug: 'datenschutz' }) }}">Datenschutzerklärung</a>.
+                Wir verarbeiten Ihre Angaben zur Bearbeitung Ihrer Anfrage und zur Angebotserstellung auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche oder vertragliche Anfragen) bzw. Art. 6 Abs. 1 lit. f DSGVO (sonstige Anfragen und Missbrauchsschutz). Eine gesonderte Einwilligung ist hierfür nicht erforderlich. Informationen zu Empfängern, Speicherdauern und Ihren Rechten finden Sie in unserer
+                <a href="{{ path('app_page', { slug: 'datenschutz' }) }}#kontakt">Datenschutzerklärung zur Kontaktaufnahme</a>.
+              </p>
+              <p class="card-text mt-3 mb-0">
+                Alternativ erreichen Sie uns unter <span class="contact-email"></span> oder telefonisch unter <span class="contact-phone"></span>. Die freiwillige Kontaktaufnahme über WhatsApp ist unter <span class="contact-whatsapp"></span> möglich; hierzu gelten die <a href="{{ path('app_page', { slug: 'datenschutz' }) }}#whatsapp">Datenschutzhinweise zu WhatsApp</a>.
               </p>
             </div>
           </div>

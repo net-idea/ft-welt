@@ -75,8 +75,10 @@ final class PrivacyTest extends WebTestCase
         // Secure=auto is resolved by native storage; the test's mock storage does not apply it.
         self::assertSame('auto', self::getContainer()->getParameter('session.storage.options')['cookie_secure']);
         self::assertSame('lax', $cookie->getSameSite());
-        self::assertSelectorNotExists('input[name="form_contact[consent]"][checked]');
+        self::assertSelectorNotExists('input[name="form_contact[consent]"]');
         self::assertSelectorExists('a[href="/datenschutz#kontakt"]');
+        self::assertSelectorTextContains('.card-text', 'Art. 6 Abs. 1 lit. b DSGVO');
+        self::assertSelectorTextContains('.card-text', 'Art. 6 Abs. 1 lit. f DSGVO');
     }
 
     public function testPrivacyInformationIsNavigableWithoutJavaScript(): void
@@ -92,6 +94,53 @@ final class PrivacyTest extends WebTestCase
                 self::assertCount(1, $crawler->filter((string) $link->attr('href')));
             },
         );
-        self::assertSelectorExists('a[href="mailto:post@ft-welt.de"]');
+        self::assertSelectorExists('#verantwortlicher + p .contact-email');
+    }
+
+    public function testLegalPagesAndFooterKeepContactPlaceholdersWithoutExposingValues(): void
+    {
+        $client = self::createClient();
+
+        foreach (['/impressum', '/datenschutz'] as $path) {
+            $crawler = $client->request('GET', $path);
+            self::assertResponseIsSuccessful();
+
+            foreach (['.content', 'footer'] as $selector) {
+                $block = $crawler->filter($selector);
+
+                foreach (['Fenster & Türen-Welt', 'Droysenstr. 5', '10629 Berlin', 'Deutschland'] as $text) {
+                    self::assertStringContainsString($text, $block->text());
+                }
+
+                $websiteLink = $block->filter('a[href="https://ft-welt.de/"]')->first();
+                self::assertCount(1, $websiteLink);
+                self::assertSame('https://ft-welt.de/', $websiteLink->text());
+
+                foreach (['.contact-email', '.contact-phone', '.contact-whatsapp'] as $placeholder) {
+                    self::assertGreaterThan(0, $block->filter($placeholder)->count());
+                }
+
+                foreach (['post@ft-welt.de', '4915755423430', '491728268640', '+49 1575 / 5423430', '+49 1728 / 268640'] as $value) {
+                    self::assertStringNotContainsString($value, $block->html(), 'Contact values must only be decoded by JavaScript.');
+                }
+            }
+        }
+    }
+
+    public function testPrivacyNamesHostEuropeAndExplainsInquiryProcessingWithoutConsent(): void
+    {
+        $client = self::createClient();
+        $crawler = $client->request('GET', '/datenschutz');
+        self::assertResponseIsSuccessful();
+
+        $content = $crawler->filter('.content')->text();
+        self::assertStringContainsString('Host Europe GmbH, Hansestraße 111, 51149 Köln, Deutschland', $content);
+        self::assertStringContainsString('Art. 28 DSGVO', $content);
+        self::assertStringContainsString('spätestens nach 14 Tagen', $content);
+        self::assertStringContainsString('keine gesonderte Einwilligung erforderlich', $content);
+        self::assertStringContainsString('EU-US Data Privacy Framework', $content);
+        self::assertStringContainsString('Standardvertragsklauseln', $content);
+        self::assertStringContainsString('Berliner Beauftragte für Datenschutz und Informationsfreiheit', $content);
+        self::assertSame('2026-12-13', $crawler->filter('time')->attr('datetime'));
     }
 }

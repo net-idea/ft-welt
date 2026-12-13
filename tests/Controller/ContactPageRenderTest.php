@@ -40,7 +40,7 @@ class ContactPageRenderTest extends WebTestCase
 
         // All user-facing fields must be present so a future refactor can't
         // ship a half-rendered form.
-        foreach (['name', 'email', 'phone', 'message', 'consent'] as $field) {
+        foreach (['name', 'email', 'phone', 'message'] as $field) {
             self::assertCount(
                 1,
                 $crawler->filter(sprintf('form[name="form_contact"] [name="form_contact[%s]"]', $field)),

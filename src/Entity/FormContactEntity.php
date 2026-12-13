@@ -30,8 +30,9 @@ class FormContactEntity
     #[Assert\Length(max: 40, maxMessage: 'Die Telefonnummer darf höchstens 40 Zeichen lang sein.')]
     protected string $phone = '';
 
+    // Historical records only; new inquiries rely on Art. 6(1)(b)/(f), not consent.
+    // Keep the existing column and accessors to preserve previously stored values.
     #[ORM\Column(type: 'boolean')]
-    #[Assert\IsTrue(message: 'Bitte stimmen Sie der Datenverarbeitung zu.')]
     protected bool $consent = false;
 
     #[ORM\Column(type: 'text')]

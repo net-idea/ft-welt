@@ -50,7 +50,6 @@ class FormContactServiceTest extends TestCase
             'name'    => '',
             'email'   => '',
             'message' => '',
-            'consent' => false,
         ]);
 
         // Form should be submitted but invalid
@@ -84,7 +83,6 @@ class FormContactServiceTest extends TestCase
             'email'   => 'spam@example.com',
             'phone'   => '123',
             'message' => 'This is a spam message',
-            'consent' => true,
             'website' => 'http://spam-site.com', // Honeypot filled!
         ]);
 
@@ -110,7 +108,6 @@ class FormContactServiceTest extends TestCase
             'name'    => 'John Doe',
             'email'   => 'john@example.com',
             'message' => 'Valid message with more than 10 chars',
-            'consent' => true,
         ]);
 
         // Form should be valid
@@ -138,7 +135,6 @@ class FormContactServiceTest extends TestCase
             'name'    => 'John Doe',
             'email'   => 'john@example.com',
             'message' => 'Valid message with more than 10 chars',
-            'consent' => true,
         ]);
 
         // Form should be valid even without phone
@@ -168,7 +164,6 @@ class FormContactServiceTest extends TestCase
             'email'   => 'john@example.com',
             'phone'   => '123456',
             'message' => 'Valid message with more than 10 chars',
-            'consent' => true,
             'copy'    => true,
         ]);
 
@@ -198,25 +193,24 @@ class FormContactServiceTest extends TestCase
             'name'    => '',
             'email'   => '',
             'message' => '',
-            'consent' => false,
         ]);
 
         $this->assertFalse($form->isValid());
 
-        // Count errors only for required fields (name, email, message, consent)
+        // Count errors only for required fields (name, email, message).
         // Don't count honeypot fields (website, emailrep)
         $errorCount = 0;
 
-        foreach (['name', 'email', 'message', 'consent'] as $field) {
+        foreach (['name', 'email', 'message'] as $field) {
             if ($form->has($field) && count($form->get($field)->getErrors()) > 0) {
                 $errorCount++;
             }
         }
 
         $this->assertSame(
-            4,
+            3,
             $errorCount,
-            'Should have exactly 4 validation errors for required fields',
+            'Should have exactly 3 validation errors for required fields',
         );
     }
 
@@ -236,7 +230,6 @@ class FormContactServiceTest extends TestCase
             'name'    => 'John Doe',
             'email'   => 'invalid-email',
             'message' => 'Valid message',
-            'consent' => true,
         ]);
 
         $this->assertFalse($form->isValid());
@@ -260,7 +253,6 @@ class FormContactServiceTest extends TestCase
             'name'    => 'John Doe',
             'email'   => 'john@example.com',
             'message' => 'Short', // Less than 10 characters
-            'consent' => true,
         ]);
 
         $this->assertFalse($form->isValid());
@@ -286,7 +278,6 @@ class FormContactServiceTest extends TestCase
                     'name'    => 'JSON User',
                     'email'   => 'json@example.com',
                     'message' => 'Valid JSON message with more than ten characters.',
-                    'consent' => true,
                     'copy'    => true,
                 ],
             ], JSON_THROW_ON_ERROR),
@@ -346,7 +337,6 @@ class FormContactServiceTest extends TestCase
                     'name'    => 'Retry User',
                     'email'   => 'retry@example.com',
                     'message' => 'This request should still succeed even if mail fails.',
-                    'consent' => true,
                     'copy'    => true,
                 ],
             ], JSON_THROW_ON_ERROR),
@@ -374,7 +364,6 @@ class FormContactServiceTest extends TestCase
             'name'    => 'Bot User',
             'email'   => 'bot@example.com',
             'message' => 'Valid looking message without a solved challenge.',
-            'consent' => true,
             'copy'    => true,
         ]);
 
@@ -414,7 +403,6 @@ class FormContactServiceTest extends TestCase
             'name'     => 'Bot User',
             'email'    => 'bot@example.com',
             'message'  => 'Valid looking message with a filled trap field.',
-            'consent'  => true,
             'emailrep' => 'bot@example.com',
         ]);
 
@@ -447,7 +435,6 @@ class FormContactServiceTest extends TestCase
             'name'    => 'Real User',
             'email'   => 'real@example.com',
             'message' => 'A genuine request about new windows.',
-            'consent' => true,
         ]);
 
         $mailMan = $this->createMock(MailManService::class);

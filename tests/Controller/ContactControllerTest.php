@@ -33,7 +33,7 @@ class ContactControllerTest extends DatabaseTestCase
         $this->assertSelectorExists('input[name="form_contact[email]"]');
         $this->assertSelectorExists('input[name="form_contact[phone]"]');
         $this->assertSelectorExists('textarea[name="form_contact[message]"]');
-        $this->assertSelectorExists('input[name="form_contact[consent]"]');
+        $this->assertSelectorNotExists('input[name="form_contact[consent]"]');
         $this->assertSelectorExists('input[name="form_contact[copy]"]');
         $this->assertSelectorExists('input[name="form_contact[_token]"]');
     }
@@ -52,7 +52,7 @@ class ContactControllerTest extends DatabaseTestCase
         $this->assertNull($solution->attr('value'));
     }
 
-    public function testHoneypotFieldsLookLikeRegularFields(): void
+    public function testHoneypotsAreHiddenFromUsersAndAssistiveTechnology(): void
     {
         $client = static::createClient();
         $crawler = $client->request('GET', '/kontakt');
@@ -66,15 +66,14 @@ class ContactControllerTest extends DatabaseTestCase
             $this->assertSame('text', $field->attr('type'));
             $this->assertSame($regularField->attr('class'), $field->attr('class'));
 
-            // Nothing in the markup may give the trap away; it is hidden by the stylesheet (.rep) only
-            foreach (['style', 'tabindex', 'aria-hidden', 'hidden'] as $attribute) {
-                $this->assertNull($field->attr($attribute), sprintf('%s must not carry "%s".', $name, $attribute));
-            }
+            $this->assertSame('-1', $field->attr('tabindex'));
+            $this->assertSame('true', $field->attr('aria-hidden'));
+            $this->assertSame('off', $field->attr('autocomplete'));
 
             $row = $field->ancestors()->first();
             $this->assertSame('mb-3 rep', $row->attr('class'));
-            $this->assertNull($row->attr('style'));
-            $this->assertNull($row->attr('aria-hidden'));
+            $this->assertNotNull($row->attr('hidden'), 'Honeypots must remain hidden without CSS.');
+            $this->assertSame('true', $row->attr('aria-hidden'));
             $this->assertCount(1, $row->filter(sprintf('label[for="form_contact_%s"]', $name)));
         }
     }
@@ -97,7 +96,7 @@ class ContactControllerTest extends DatabaseTestCase
         $this->assertArrayHasKey('name', $response['errors']);
         $this->assertArrayHasKey('email', $response['errors']);
         $this->assertArrayHasKey('message', $response['errors']);
-        $this->assertArrayHasKey('consent', $response['errors']);
+        $this->assertArrayNotHasKey('consent', $response['errors']);
     }
 
     public function testApiSubmitWithOnlyNameReturnsOtherErrors(): void
@@ -131,7 +130,6 @@ class ContactControllerTest extends DatabaseTestCase
                 'name'    => 'John API',
                 'email'   => 'api@example.com',
                 'message' => 'This is an API test message with sufficient length.',
-                'consent' => true,
                 'phone'   => '+49 123 456789',
                 '_token'  => $csrfToken,
             ] + $this->issueSolvedChallengeFromContainer(),
@@ -146,6 +144,7 @@ class ContactControllerTest extends DatabaseTestCase
 
         $this->assertEmailCount(1);
         $submission = $this->findSubmission('api@example.com');
+        $this->assertFalse($submission->getConsent(), 'Inquiry processing must not fabricate a consent record.');
         $this->assertFalse($submission->isQuarantined());
         $this->assertNull($submission->getQuarantineReason());
     }
@@ -162,7 +161,6 @@ class ContactControllerTest extends DatabaseTestCase
                 'name'    => 'Spam',
                 'email'   => 'spam@example.com',
                 'message' => 'Spam content 12345',
-                'consent' => true,
                 'website' => 'http://spam.com',
                 '_token'  => $csrfToken,
             ] + $this->issueSolvedChallengeFromContainer(),
@@ -193,7 +191,6 @@ class ContactControllerTest extends DatabaseTestCase
                 'name'    => 'Direct Poster',
                 'email'   => 'direct@example.com',
                 'message' => 'Posted without the challenge fields.',
-                'consent' => true,
                 '_token'  => $csrfToken,
             ],
         ]);
@@ -220,7 +217,6 @@ class ContactControllerTest extends DatabaseTestCase
                 'name'      => 'No Script',
                 'email'     => 'noscript@example.com',
                 'message'   => 'Sent the challenge back without solving it.',
-                'consent'   => true,
                 'challenge' => $solved['challenge'],
                 'solution'  => '',
                 '_token'    => $csrfToken,
@@ -245,7 +241,6 @@ class ContactControllerTest extends DatabaseTestCase
                 'name'      => 'Fast Bot',
                 'email'     => 'fast@example.com',
                 'message'   => 'Solved the puzzle but did not wait.',
-                'consent'   => true,
                 'challenge' => $challenge,
                 'solution'  => self::solveChallenge($challenge),
                 '_token'    => $csrfToken,
@@ -268,7 +263,6 @@ class ContactControllerTest extends DatabaseTestCase
                 'name'     => 'Greedy Bot',
                 'email'    => 'greedy@example.com',
                 'message'  => 'Filled in every field it could find.',
-                'consent'  => true,
                 'emailrep' => 'greedy@example.com',
                 '_token'   => $csrfToken,
             ],
@@ -290,7 +284,6 @@ class ContactControllerTest extends DatabaseTestCase
                 'name'    => 'John',
                 'message' => 'Test message 123',
                 'email'   => 'john@example.com',
-                'consent' => true,
                 '_token'  => 'invalid_token',
             ],
         ]);

@@ -69,28 +69,21 @@ class FormContactType extends AbstractType
                 ],
                 'label_attr' => ['class' => 'form-label'],
             ])
-          // consent must be true
-            ->add('consent', CheckboxType::class, [
-                'label'          => 'Ich willige in die Verarbeitung meiner Angaben zum Zweck der Kontaktaufnahme ein.',
-                'required'       => true,
-                'mapped'         => true,
-                'error_bubbling' => false,
-                'attr'           => ['class' => 'form-check-input'],
-                'label_attr'     => ['class' => 'form-check-label'],
-            ])
             ->add('copy', CheckboxType::class, [
                 'label'      => 'Kopie an mich senden',
                 'required'   => false,
                 'attr'       => ['class' => 'form-check-input'],
                 'label_attr' => ['class' => 'form-check-label'],
             ])
-          // spam traps: the markup must look like regular fields, they are hidden by the stylesheet only
+          // Non-persisted spam traps: hidden in the template and excluded from keyboard/autofill.
             ->add('emailrep', TextType::class, [
                 'label'      => 'E‑Mail wiederholen',
                 'required'   => false,
                 'empty_data' => '',
                 'attr'       => [
                     'autocomplete' => 'off',
+                    'tabindex'     => '-1',
+                    'aria-hidden'  => 'true',
                     'class'        => 'form-control',
                 ],
                 'label_attr' => ['class' => 'form-label'],
@@ -102,6 +95,8 @@ class FormContactType extends AbstractType
                 'empty_data' => '',
                 'attr'       => [
                     'autocomplete' => 'off',
+                    'tabindex'     => '-1',
+                    'aria-hidden'  => 'true',
                     'class'        => 'form-control',
                 ],
                 'label_attr' => ['class' => 'form-label'],
